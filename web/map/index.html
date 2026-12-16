@@ -8,8 +8,26 @@
   <body>
     <main>
       <h1>Map</h1>
-      <p class="muted">化学空間マップは準備中です。</p>
+      <p class="muted">
+        分子を構造の似たものどうしが近くなるように 2D へ配置した地図です。
+        ドラッグで移動、ホイールで拡大、点にカーソルを合わせると構造が出ます。
+      </p>
+      <div class="map-controls">
+        <label for="color-by">色分け</label>
+        <select id="color-by"></select>
+        <div id="legend" class="legend"></div>
+        <button id="reset" type="button">表示を戻す</button>
+      </div>
+      <div class="map-wrap">
+        <canvas id="map"></canvas>
+        <div id="tooltip" class="tooltip card" hidden>
+          <div id="tip-structure"></div>
+          <div id="tip-text" class="mono"></div>
+        </div>
+      </div>
+      <p id="status" class="muted" role="status">読み込み中…</p>
+      <p id="note" class="muted small"></p>
     </main>
-    <script type="module" src="/src/home.ts"></script>
+    <script type="module" src="/src/map.ts"></script>
   </body>
 </html>

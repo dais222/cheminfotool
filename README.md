@@ -3,7 +3,7 @@
 ブラウザだけで動くケモインフォマティクスの遊び場。サーバー不要で、GitHub Pages で公開する。
 
 - **Draw**：SMILES を入力すると構造を描画し、LogP・分子量・Lipinski 則をリアルタイムに表示
-- **Map**：化学空間マップ。分子を UMAP で 2D に配置し、ズーム・ホバーで構造を確認
+- **Map**：化学空間マップ。自作の分子データを UMAP で 2D に配置し、ズーム・ホバーで構造を確認
 - **Puzzle**：分子パズル（1 原子ずつ変えて 2 分子をつなぐ、物性の条件を満たす分子を作る）
 
 計算はすべてブラウザ内の [RDKit.js](https://github.com/rdkit/rdkit-js)（WebAssembly）で行う。
@@ -21,7 +21,7 @@ cheminfotool/
 │   │   ├── map/
 │   │   └── puzzle/
 │   └── public/data/     # 加工済みデータ（マップ用 JSON など）
-├── scripts/             # Python：データ取得とマップ座標の事前計算
+├── scripts/             # Python：マップ用データの生成と座標の事前計算
 ├── data/raw/            # ダウンロードした生データ（git 管理外）
 ├── pyproject.toml       # 開発環境（uv で Python パッケージと Node.js を入れる）
 ├── env.sh               # 開発環境を有効にするスクリプト
