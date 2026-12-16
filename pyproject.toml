@@ -1,0 +1,16 @@
+[project]
+name = "cheminfotool-scripts"
+version = "0.1.0"
+description = "Data preparation scripts for cheminfotool (map coordinates etc.)"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "rdkit",          # BSD-3-Clause
+    "umap-learn",     # BSD-3-Clause
+    "pandas",         # BSD-3-Clause
+    "requests",       # Apache-2.0
+    "nodejs-wheel",   # MIT：Node.js / npm を uv 経由でプロジェクト内に入れる
+]
+
+[tool.uv]
+package = false

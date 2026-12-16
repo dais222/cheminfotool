@@ -1,0 +1,13 @@
+{
+  "_comment": "package.json のライセンス表記が曖昧で、LICENSE 本文を目視確認したパッケージ。バージョンが変わったら再確認が必要（チェックで止まる）。",
+  "font-face-observer@1.0.0": {
+    "license": "BSD-2-Clause",
+    "reason": "package.json は \"BSD\" だが、LICENSE 本文は BSD-2-Clause の全文（Copyright (c) 2014 Bram Stein）。ketcher-react の依存。",
+    "checked": "2026-12-17"
+  },
+  "eve-raphael@0.5.0": {
+    "license": "Apache-2.0",
+    "reason": "package.json に license フィールドがないが、LICENSE 本文は Apache License 2.0 の全文。ketcher-react の依存（raphael 経由）。",
+    "checked": "2026-12-17"
+  }
+}

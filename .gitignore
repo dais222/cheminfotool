@@ -1,0 +1,24 @@
+# 生データ（再配布しない。取得は scripts/ から）
+data/raw/
+*.sdf
+*.sdf.gz
+*.db
+*.pdf
+
+# Node / ビルド成果物
+node_modules/
+web/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS / エディタ
+.DS_Store
+.vscode/
+.env
+
+# プロジェクト内の開発環境（uv 本体・Python・キャッシュ）
+.tools/

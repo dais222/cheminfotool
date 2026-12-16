@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cheminfotool</title>
+  </head>
+  <body>
+    <main>
+      <h1>cheminfotool</h1>
+      <p class="muted">ブラウザだけで動くケモインフォマティクスの遊び場。計算はすべてこの端末の中で行われます。</p>
+      <div class="grid-cards">
+        <a class="card" href="./draw/">
+          <h2>Draw</h2>
+          <p>分子を描くと、物性値と Lipinski の 5 の法則をリアルタイムに表示します。</p>
+        </a>
+        <a class="card" href="./map/">
+          <h2>Map</h2>
+          <p>化学空間マップ。分子を 2D に配置し、ズームとホバーで構造を眺めます。（準備中）</p>
+        </a>
+        <a class="card" href="./puzzle/">
+          <h2>Puzzle</h2>
+          <p>分子パズル。1 原子ずつ変えて 2 つの分子をつなぎます。（準備中）</p>
+        </a>
+      </div>
+    </main>
+    <script type="module" src="/src/home.ts"></script>
+  </body>
+</html>
