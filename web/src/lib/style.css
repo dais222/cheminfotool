@@ -44,3 +44,14 @@ table.props td.num { text-align: right; }
 .structure { display: flex; justify-content: center; min-height: 320px; }
 .structure svg { max-width: 100%; height: auto; }
 .mono { font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+.challenge-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.challenge-list button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; min-width: 2.5rem; padding: 0.3rem 0.5rem; cursor: pointer; font: inherit; }
+.challenge-list button:hover { border-color: var(--accent); }
+.challenge-list button.current { border-color: var(--accent); background: var(--accent); color: #fff; }
+.challenge-list button.done { color: var(--ok); }
+.challenge-list button.current.done { color: #fff; }
+.structure-sm { min-height: 260px; }
+.nav-buttons { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.nav-buttons button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; font: inherit; }
+.nav-buttons button:hover:not(:disabled) { border-color: var(--accent); }
+.nav-buttons button:disabled { color: var(--muted); cursor: default; }
