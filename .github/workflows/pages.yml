@@ -38,7 +38,10 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
       # WASM に入っているライブラリのライセンス全文が追記されているか
-      - run: grep -q "^Name: RDKit$" dist/THIRD_PARTY_LICENSES.txt && grep -q "^Name: InChI" dist/THIRD_PARTY_LICENSES.txt
+      - name: Check bundled license texts
+        run: |
+          grep -q '^Name: RDKit$' dist/THIRD_PARTY_LICENSES.txt
+          grep -q '^Name: InChI' dist/THIRD_PARTY_LICENSES.txt
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
