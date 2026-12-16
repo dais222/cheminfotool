@@ -32,3 +32,15 @@ table.props td.num { text-align: right; }
 .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 .grid-cards a.card { text-decoration: none; color: inherit; }
 .grid-cards a.card:hover { border-color: var(--accent); }
+.draw-layout { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(300px, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .draw-layout { grid-template-columns: 1fr; } }
+.draw-layout h2 { font-size: 1rem; margin: 0.5rem 0; }
+.draw-layout label { font-weight: 600; display: block; margin-bottom: 0.35rem; }
+#smiles { width: 100%; font: 1rem ui-monospace, Menlo, monospace; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; }
+#smiles:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.examples button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer; font: inherit; font-size: 0.85rem; }
+.examples button:hover { border-color: var(--accent); }
+.structure { display: flex; justify-content: center; min-height: 320px; }
+.structure svg { max-width: 100%; height: auto; }
+.mono { font-family: ui-monospace, Menlo, monospace; word-break: break-all; }

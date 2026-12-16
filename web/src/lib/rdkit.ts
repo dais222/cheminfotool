@@ -1,7 +1,7 @@
 // RDKit.js（WebAssembly）の読み込み。3 ページで共有する。
 // WASM はビルドに同梱し、外部 CDN からは読み込まない。
 import initRDKitModule from "@rdkit/rdkit";
-import wasmUrl from "@rdkit/rdkit/dist/RDKit_minimal.wasm?url";
+import wasmUrl from "@rdkit/rdkit/RDKit_minimal.wasm?url";
 
 export type RDKit = Awaited<ReturnType<typeof initRDKitModule>>;
 export type Mol = NonNullable<ReturnType<RDKit["get_mol"]>>;

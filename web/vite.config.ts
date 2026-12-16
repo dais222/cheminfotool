@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import { appendFileSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import license from "rollup-plugin-license";
@@ -22,7 +22,8 @@ function bundledComponentLicenses() {
   return {
     name: "bundled-component-licenses",
     apply: "build" as const,
-    closeBundle() {
+    closeBundle(error?: Error) {
+      if (error) return;
       const dir = resolve(root, "third-party");
       const { components } = JSON.parse(readFileSync(resolve(dir, "components.json"), "utf8")) as {
         components: Component[];
@@ -41,10 +42,11 @@ function bundledComponentLicenses() {
           ].join("\n"),
         )
         .join("\n\n");
-      appendFileSync(
-        resolve(root, "dist", "THIRD_PARTY_LICENSES.txt"),
-        `\n\n${"=".repeat(80)}\nComponents compiled into bundled WebAssembly binaries\n${"=".repeat(80)}\n\n${body}\n`,
-      );
+      // 何度呼ばれても重複しないよう、前回追記した部分を切り落としてから書き直す
+      const out = resolve(root, "dist", "THIRD_PARTY_LICENSES.txt");
+      const marker = `${"=".repeat(80)}\nComponents compiled into bundled WebAssembly binaries\n`;
+      const head = existsSync(out) ? readFileSync(out, "utf8").split(marker)[0].trimEnd() : "";
+      writeFileSync(out, `${head}\n\n${marker}${"=".repeat(80)}\n\n${body}\n`);
     },
   };
 }
