@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compare · cheminfotool</title>
+  </head>
+  <body>
+    <main>
+      <h1>Compare</h1>
+      <p class="muted">
+        2 つの分子の似ている度合い（Tanimoto 係数）を計算します。1.000 なら同じ、0.000 なら共通点なしです。
+      </p>
+      <div id="examples" class="examples"></div>
+      <div class="cmp-layout">
+        <section class="card">
+          <label for="smiles-a">分子 A</label>
+          <input id="smiles-a" type="text" spellcheck="false" autocomplete="off" />
+          <p id="status-a" class="muted" role="status">RDKit を読み込み中…</p>
+          <div id="structure-a" class="structure structure-sm" aria-label="分子 A の構造式"></div>
+        </section>
+        <section class="card">
+          <label for="smiles-b">分子 B</label>
+          <input id="smiles-b" type="text" spellcheck="false" autocomplete="off" />
+          <p id="status-b" class="muted" role="status"></p>
+          <div id="structure-b" class="structure structure-sm" aria-label="分子 B の構造式"></div>
+        </section>
+      </div>
+      <section class="card sim-card">
+        <div class="sim-head">
+          <label for="kind">フィンガープリント</label>
+          <select id="kind"></select>
+          <span id="kind-note" class="muted small"></span>
+        </div>
+        <p id="value" class="sim-value muted">—</p>
+        <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+        <p id="detail" class="muted small"></p>
+        <h2>ほかのフィンガープリントでの値</h2>
+        <table class="props" id="all-kinds"></table>
+      </section>
+      <p class="muted small">
+        Tanimoto 係数は、分子を部分構造の有無（フィンガープリント）に置き換えて、
+        両方にあるものの割合を見た値です。選ぶフィンガープリントによって値は変わります。
+      </p>
+    </main>
+    <script type="module" src="/src/compare.ts"></script>
+  </body>
+</html>

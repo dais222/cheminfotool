@@ -1,6 +1,7 @@
 import { mountLayout } from "./lib/layout";
 import { loadRDKit, parseMol, type RDKit } from "./lib/rdkit";
 import { computeProperties, lipinski, type Properties } from "./lib/properties";
+import { computeQed, QED_KEYS, QED_LABELS } from "./lib/qed";
 
 mountLayout();
 
@@ -19,6 +20,9 @@ const canonical = document.getElementById("canonical")!;
 const propsTable = document.getElementById("props") as HTMLTableElement;
 const lipinskiTable = document.getElementById("lipinski") as HTMLTableElement;
 const lipinskiSummary = document.getElementById("lipinski-summary")!;
+const qedValue = document.getElementById("qed-value")!;
+const qedBar = document.getElementById("qed-bar-fill")!;
+const qedTable = document.getElementById("qed-table") as HTMLTableElement;
 
 const examples = document.getElementById("examples")!;
 for (const [name, smi] of EXAMPLES) {
@@ -82,6 +86,27 @@ function showProps(p: Properties) {
       : `${violations} 項目が基準を超えています（1 項目までなら一般に許容とされます）。`;
 }
 
+function showQed(mol: Parameters<typeof computeProperties>[0]) {
+  const { score, properties, desirability } = computeQed(rdkit!, mol);
+  qedValue.textContent = score.toFixed(3);
+  qedBar.style.width = `${Math.round(score * 100)}%`;
+  qedTable.replaceChildren(
+    ...QED_KEYS.map((key) => {
+      const tr = document.createElement("tr");
+      const label = document.createElement("td");
+      label.textContent = QED_LABELS[key];
+      const raw = document.createElement("td");
+      raw.className = "num";
+      raw.textContent = fmt(properties[key]);
+      const good = document.createElement("td");
+      good.className = "num";
+      good.textContent = desirability[key].toFixed(2);
+      tr.append(label, raw, good);
+      return tr;
+    }),
+  );
+}
+
 function clear(message: string) {
   status.textContent = message;
   structure.replaceChildren();
@@ -89,6 +114,9 @@ function clear(message: string) {
   propsTable.replaceChildren();
   lipinskiTable.replaceChildren();
   lipinskiSummary.textContent = "";
+  qedTable.replaceChildren();
+  qedValue.textContent = "—";
+  qedBar.style.width = "0%";
 }
 
 let rdkit: RDKit | null = null;
@@ -105,6 +133,7 @@ function update() {
     structure.innerHTML = mol.get_svg(420, 320);
     canonical.textContent = mol.get_smiles();
     showProps(computeProperties(mol));
+    showQed(mol);
   } finally {
     mol.delete();
   }

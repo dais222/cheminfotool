@@ -9,7 +9,7 @@
     <main>
       <h1>Draw</h1>
       <p class="muted">SMILES を入力すると、構造と物性値をこの端末の中で計算して表示します。</p>
-      <div class="draw-layout">
+      <div class="draw-layout draw-3">
         <section class="card">
           <label for="smiles">SMILES</label>
           <input id="smiles" type="text" spellcheck="false" autocomplete="off" placeholder="例: CC(=O)Oc1ccccc1C(=O)O" />
@@ -24,6 +24,16 @@
           <h2>Lipinski の 5 の法則</h2>
           <table class="props" id="lipinski"></table>
           <p id="lipinski-summary"></p>
+        </section>
+        <section class="card">
+          <h2>薬らしさ（QED）</h2>
+          <p class="muted small">
+            0〜1 の値で、1 に近いほど「よくある薬に似ている」ことを表します。
+            右端は各項目の望ましさ（0〜1）です。
+          </p>
+          <p id="qed-value" class="sim-value">—</p>
+          <div class="bar"><div id="qed-bar-fill" class="bar-fill"></div></div>
+          <table class="props" id="qed-table"></table>
         </section>
       </div>
     </main>

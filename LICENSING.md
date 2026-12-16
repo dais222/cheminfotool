@@ -24,7 +24,7 @@ MIT / BSD-2-Clause / BSD-3-Clause / Apache-2.0 / ISC / 0BSD / CC0-1.0 / Unlicens
 | ライブラリ | 用途 | ライセンス | 義務 |
 |---|---|---|---|
 | RDKit.js (`@rdkit/rdkit`) | 物性計算・構造描画（WASM） | BSD-3-Clause | 著作権表示とライセンス文の同梱 |
-| RDKit / umap-learn / scikit-learn（Python） | UMAP 座標の事前計算（`scripts/` のみ） | BSD-3-Clause | 配布物には含めない |
+| RDKit / umap-learn / scikit-learn（Python） | `scripts/` での事前計算のみ | BSD-3-Clause | 配布物には含めない |
 
 ### WASM の中に入っているもの
 
@@ -40,6 +40,7 @@ npm のライセンス情報には WASM の中身が出てこないので、別�
 | Avalon Toolkit（Novartis） | 同上 | BSD-3-Clause |
 | zlib | 同上 | Zlib |
 | Telex フォント（構造描画用に埋め込み） | 同上 | OFL-1.1（フォントに限り許可） |
+| QED の SMARTS とパラメータ | `web/src/lib/qed.ts`（RDKit から移植） | BSD-3-Clause（Novartis） |
 
 `@rdkit/rdkit` のバージョンを上げたら、`npm run license:check` が止まる。次の手順で確認し直してから
 `components.json` の `checked` を更新する。

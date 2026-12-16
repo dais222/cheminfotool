@@ -1,13 +1,65 @@
 {
   "_comment": "npm のライセンス情報には出てこない、WASM の中に入っている第三者コンポーネント。ビルド時に THIRD_PARTY_LICENSES.txt の末尾に足す。npm パッケージを更新したら WASM の中身を確認し直すこと（LICENSING.md 参照）。",
-  "checked": { "@rdkit/rdkit": "2026.9.3", "date": "2026-12-17" },
+  "checked": {
+    "@rdkit/rdkit": "2026.9.3",
+    "date": "2026-12-17"
+  },
   "components": [
-    { "name": "RDKit", "via": "@rdkit/rdkit (RDKit_minimal.wasm)", "license": "BSD-3-Clause", "file": "rdkit/RDKit.txt", "source": "https://github.com/rdkit/rdkit/blob/master/license.txt" },
-    { "name": "Boost", "via": "@rdkit/rdkit (RDKit_minimal.wasm)", "license": "BSL-1.0", "file": "rdkit/Boost.txt", "source": "https://www.boost.org/LICENSE_1_0.txt" },
-    { "name": "InChI 1.07.3", "via": "@rdkit/rdkit (RDKit_minimal.wasm)", "license": "MIT", "file": "rdkit/InChI.txt", "source": "https://github.com/IUPAC-InChI/InChI/blob/v1.07.3/LICENSE" },
-    { "name": "Coordgen", "via": "@rdkit/rdkit (RDKit_minimal.wasm)", "license": "BSD-3-Clause", "file": "rdkit/Coordgen.txt", "source": "https://github.com/schrodinger/coordgenlibs/blob/master/LICENSE" },
-    { "name": "Avalon Toolkit", "via": "@rdkit/rdkit (RDKit_minimal.wasm)", "license": "BSD-3-Clause", "file": "rdkit/Avalon.txt", "source": "https://github.com/rohdebe1/ava-formake/blob/main/license.txt" },
-    { "name": "zlib", "via": "@rdkit/rdkit (RDKit_minimal.wasm)", "license": "Zlib", "file": "rdkit/zlib.txt", "source": "https://github.com/madler/zlib/blob/master/LICENSE" },
-    { "name": "Telex font", "via": "@rdkit/rdkit (RDKit_minimal.wasm, embedded font for drawing)", "license": "OFL-1.1", "file": "rdkit/Telex-font.txt", "source": "https://github.com/google/fonts/blob/main/ofl/telex/OFL.txt" }
+    {
+      "name": "RDKit",
+      "via": "@rdkit/rdkit (RDKit_minimal.wasm)",
+      "license": "BSD-3-Clause",
+      "file": "rdkit/RDKit.txt",
+      "source": "https://github.com/rdkit/rdkit/blob/master/license.txt"
+    },
+    {
+      "name": "Boost",
+      "via": "@rdkit/rdkit (RDKit_minimal.wasm)",
+      "license": "BSL-1.0",
+      "file": "rdkit/Boost.txt",
+      "source": "https://www.boost.org/LICENSE_1_0.txt"
+    },
+    {
+      "name": "InChI 1.07.3",
+      "via": "@rdkit/rdkit (RDKit_minimal.wasm)",
+      "license": "MIT",
+      "file": "rdkit/InChI.txt",
+      "source": "https://github.com/IUPAC-InChI/InChI/blob/v1.07.3/LICENSE"
+    },
+    {
+      "name": "Coordgen",
+      "via": "@rdkit/rdkit (RDKit_minimal.wasm)",
+      "license": "BSD-3-Clause",
+      "file": "rdkit/Coordgen.txt",
+      "source": "https://github.com/schrodinger/coordgenlibs/blob/master/LICENSE"
+    },
+    {
+      "name": "Avalon Toolkit",
+      "via": "@rdkit/rdkit (RDKit_minimal.wasm)",
+      "license": "BSD-3-Clause",
+      "file": "rdkit/Avalon.txt",
+      "source": "https://github.com/rohdebe1/ava-formake/blob/main/license.txt"
+    },
+    {
+      "name": "zlib",
+      "via": "@rdkit/rdkit (RDKit_minimal.wasm)",
+      "license": "Zlib",
+      "file": "rdkit/zlib.txt",
+      "source": "https://github.com/madler/zlib/blob/master/LICENSE"
+    },
+    {
+      "name": "Telex font",
+      "via": "@rdkit/rdkit (RDKit_minimal.wasm, embedded font for drawing)",
+      "license": "OFL-1.1",
+      "file": "rdkit/Telex-font.txt",
+      "source": "https://github.com/google/fonts/blob/main/ofl/telex/OFL.txt"
+    },
+    {
+      "name": "QED (quantitative estimation of drug-likeness)",
+      "via": "web/src/lib/qed.ts（RDKit の rdkit/Chem/QED.py から SMARTS とパラメータを移植）",
+      "license": "BSD-3-Clause",
+      "file": "rdkit/QED-Novartis.txt",
+      "source": "https://github.com/rdkit/rdkit/blob/master/rdkit/Chem/QED.py"
+    }
   ]
 }

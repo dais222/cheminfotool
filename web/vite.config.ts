@@ -63,8 +63,8 @@ export default defineConfig({
       input: {
         home: resolve(root, "index.html"),
         draw: resolve(root, "draw/index.html"),
-        map: resolve(root, "map/index.html"),
-        puzzle: resolve(root, "puzzle/index.html"),
+        generate: resolve(root, "generate/index.html"),
+        compare: resolve(root, "compare/index.html"),
         licenses: resolve(root, "licenses/index.html"),
       },
       plugins: [

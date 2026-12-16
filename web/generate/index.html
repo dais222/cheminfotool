@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generate · cheminfotool</title>
+  </head>
+  <body>
+    <main>
+      <h1>Generate</h1>
+      <p class="muted">
+        分子式を入力すると、その式にあてはまる構造（構造異性体）をすべて列挙します。
+        計算はこの端末の中で行います。重原子 10 個までが目安です。
+      </p>
+      <div class="gen-form">
+        <label for="formula">分子式</label>
+        <input id="formula" type="text" spellcheck="false" autocomplete="off" placeholder="例: C4H10O" />
+        <button id="run" type="button" disabled>列挙する</button>
+      </div>
+      <div id="examples" class="examples"></div>
+      <p id="status" class="muted" role="status">RDKit を読み込み中…</p>
+      <p id="summary" role="status"></p>
+      <div id="results" class="iso-grid"></div>
+      <button id="more" type="button" class="more" hidden></button>
+      <p class="muted small">
+        列挙するのは原子のつながり方の違い（構造異性体）だけです。立体異性体は区別しません。
+        また、実際には不安定で存在しにくい構造も含まれます。
+      </p>
+    </main>
+    <script type="module" src="/src/generate.ts"></script>
+  </body>
+</html>

@@ -1,60 +1,73 @@
 # cheminfotool
 
-ブラウザだけで動くケモインフォマティクスの遊び場。サーバー不要で、GitHub Pages で公開する。
+A cheminformatics playground that runs entirely in the browser. No server, no backend:
+every calculation happens on your own machine, and the site is served as static files
+from GitHub Pages.
 
-- **Draw**：SMILES を入力すると構造を描画し、LogP・分子量・Lipinski 則をリアルタイムに表示
-- **Map**：化学空間マップ。自作の分子データを UMAP で 2D に配置し、ズーム・ホバーで構造を確認
-- **Puzzle**：分子パズル（1 原子ずつ変えて 2 分子をつなぐ、物性の条件を満たす分子を作る）
+**[日本語版 README](README.ja.md)** — note that the site's interface is in Japanese.
 
-計算はすべてブラウザ内の [RDKit.js](https://github.com/rdkit/rdkit-js)（WebAssembly）で行う。
+- **Draw** — type a SMILES string and get the structure, LogP, molecular weight,
+  Lipinski's rule of five and QED (drug-likeness), updated as you type.
+- **Generate** — type a molecular formula and get every constitutional isomer that fits it.
+- **Compare** — get the Tanimoto similarity between two molecules, across five fingerprints.
 
-> 表示される物性値や予測値は参考値です。医療・安全性の判断には使えません。
+All chemistry is done by [RDKit.js](https://github.com/rdkit/rdkit-js) (WebAssembly),
+bundled with the site rather than loaded from a CDN.
 
-## 構成
+> Values shown are estimates for exploration. Do not use them for medical or safety decisions.
+
+## Layout
 
 ```
 cheminfotool/
-├── web/                 # Vite + TypeScript のアプリ本体（GitHub Pages に出すのはここのビルド結果だけ）
+├── web/                 # Vite + TypeScript app (only its build output is published)
 │   ├── src/
-│   │   ├── lib/         # RDKit.js の読み込みなど 3 ページ共通の処理
-│   │   ├── draw/
-│   │   ├── map/
-│   │   └── puzzle/
-│   └── public/data/     # 加工済みデータ（マップ用 JSON など）
-├── scripts/             # Python：マップ用データの生成と座標の事前計算
-├── data/raw/            # ダウンロードした生データ（git 管理外）
-├── pyproject.toml       # 開発環境（uv で Python パッケージと Node.js を入れる）
-├── env.sh               # 開発環境を有効にするスクリプト
-├── LICENSING.md         # ライセンス方針
-└── DATA_LICENSES.md     # データの出典とライセンス
+│   │   └── lib/         # Shared code: RDKit.js loading, descriptors, QED, isomers, similarity
+│   └── third-party/     # License texts for code compiled into the bundled WebAssembly
+├── scripts/             # Python precomputation (not used by the site at the moment)
+├── pyproject.toml       # Dev environment: uv installs Python packages and Node.js
+├── env.sh               # Activates the dev environment
+├── LICENSING.md         # Licensing policy (Japanese)
+└── DATA_LICENSES.md     # Sources and licenses of any bundled data (Japanese)
 ```
 
-## セットアップ
+## Setup
 
-uv 本体・Python・Node.js・キャッシュはすべてこのフォルダ内（`.tools/` と `.venv/`）に入る。
+uv, Python, Node.js and all caches stay inside this folder (`.tools/` and `.venv/`).
 
 ```sh
-# 初回のみ：uv をプロジェクト内に入れる（PyPI から取得）
+# once: install uv into the project
 python3 -m pip install --target .tools/uv uv
 
-source env.sh   # 毎回：開発環境を有効にする
-uv sync         # Python パッケージと Node.js を入れる
+source env.sh   # each session: activate the dev environment
+uv sync         # install Python packages and Node.js
 cd web && npm install
+npm run dev     # local dev server
 ```
 
-## GitHub Pages 前提の設計ルール
+## Design rules for GitHub Pages
 
-- **外部 CDN を読み込まない**：RDKit.js の WASM、フォント、アイコンはすべてビルドに同梱する。
-  サイト単体で動き、外部サービスの停止やライセンス変更の影響を受けない。
-- **サーバー処理なし**：重い計算（UMAP など）は `scripts/` で事前に行い、結果を JSON で置く。
-- **ベースパス**：Pages の URL は `https://<user>.github.io/cheminfotool/` になるので、Vite の `base` を `/cheminfotool/` にする。
-- **ページ遷移**：Pages はリライト設定ができず、直リンクで 404 になるため、ページごとに HTML を分ける（Vite のマルチページ構成）。
-- **特殊なヘッダーに頼らない**：Pages では COOP/COEP ヘッダーを設定できないため、SharedArrayBuffer を必要とするビルドは使わない。
-- **ファイルサイズ**：1 ファイル 100 MB 未満、サイト全体 1 GB 未満（Pages の制限）。マップ用データは数 MB 程度に抑える。
-- **デプロイ**：GitHub Actions で `web/` をビルドして Pages に出す。ビルド結果はコミットしない。
+- **No external CDNs.** The RDKit.js WebAssembly, fonts and icons are all bundled, so the
+  site keeps working regardless of what happens to third-party hosts.
+- **No server-side work.** Anything too heavy for the browser is precomputed in `scripts/`
+  and shipped as JSON.
+- **Base path.** Pages serves the site from `https://<user>.github.io/cheminfotool/`, so
+  Vite's `base` is `/cheminfotool/`.
+- **One HTML file per page.** Pages cannot rewrite URLs, so a single-page router would 404
+  on direct links; the app is a Vite multi-page build instead.
+- **No special headers.** Pages cannot set COOP/COEP, so builds that need SharedArrayBuffer
+  are off the table.
+- **Size limits.** Under 100 MB per file and 1 GB per site.
+- **Deployment.** GitHub Actions builds `web/` and publishes it. Build output is never committed.
 
-## ライセンス
+## Licensing
 
-- コード：MIT（[LICENSE](LICENSE)）
-- データ：出典ごとのライセンス（[DATA_LICENSES.md](DATA_LICENSES.md)）
-- 方針と公開前チェックリスト：[LICENSING.md](LICENSING.md)
+Dependency licenses are checked automatically, at build time and in CI, against an allowlist.
+Code compiled into the bundled WebAssembly (Boost, InChI, Coordgen, Avalon, zlib, a font)
+does not show up in npm metadata, so those license texts are kept in `web/third-party/` and
+appended to `THIRD_PARTY_LICENSES.txt` during the build. The site serves that file at
+`/licenses/`.
+
+- Code: MIT ([LICENSE](LICENSE))
+- Data: per-source licenses ([DATA_LICENSES.md](DATA_LICENSES.md))
+- Policy and pre-publication checklist: [LICENSING.md](LICENSING.md)

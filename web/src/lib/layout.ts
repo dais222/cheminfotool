@@ -10,8 +10,8 @@ export function mountLayout(): void {
     <a class="brand" href="${base}">cheminfotool</a>
     <nav>
       <a href="${base}draw/">Draw</a>
-      <a href="${base}map/">Map</a>
-      <a href="${base}puzzle/">Puzzle</a>
+      <a href="${base}generate/">Generate</a>
+      <a href="${base}compare/">Compare</a>
     </nav>`;
   document.body.prepend(header);
 
