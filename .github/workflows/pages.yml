@@ -37,7 +37,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      - run: test -s dist/THIRD_PARTY_LICENSES.txt
+      # WASM に入っているライブラリのライセンス全文が追記されているか
+      - run: grep -q "^Name: RDKit$" dist/THIRD_PARTY_LICENSES.txt && grep -q "^Name: InChI" dist/THIRD_PARTY_LICENSES.txt
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

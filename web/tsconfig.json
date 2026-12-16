@@ -16,8 +16,7 @@
       "node"
     ],
     "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "react-jsx"
+    "noEmit": true
   },
   "include": [
     "src",

@@ -20,6 +20,6 @@ export function mountLayout(): void {
   footer.innerHTML = `
     表示される値は参考値です。医療・安全性の判断には使えません。 ·
     <a href="${base}licenses/">ライセンス</a> ·
-    Powered by RDKit.js and Ketcher`;
+    Powered by RDKit.js`;
   document.body.append(footer);
 }
