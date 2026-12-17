@@ -30,14 +30,26 @@ export interface Formula {
   hydrogens: number;
 }
 
-export type ParseResult = { ok: true; formula: Formula } | { ok: false; reason: string };
+export type IsomerError =
+  | { kind: "empty" }
+  | { kind: "invalid" }
+  | { kind: "unknown_atoms"; atoms: string[]; supported: string }
+  | { kind: "no_heavy" }
+  | { kind: "too_many"; count: number; max: number }
+  | { kind: "no_match_h" }
+  | { kind: "no_match_connect" }
+  | { kind: "no_match" };
+
+export type ParseResult =
+  | { ok: true; formula: Formula }
+  | { ok: false; reason: string; error: IsomerError };
 
 /** "C4H10O" のような分子式を読む */
 export function parseFormula(input: string): ParseResult {
   const text = input.trim().replace(/\s+/g, "");
-  if (!text) return { ok: false, reason: "分子式を入力してください。" };
+  if (!text) return { ok: false, reason: "分子式を入力してください。", error: { kind: "empty" } };
   if (!/^([A-Z][a-z]?\d*)+$/.test(text))
-    return { ok: false, reason: "分子式として読めません（例：C4H10O）。" };
+    return { ok: false, reason: "分子式として読めません（例：C4H10O）。", error: { kind: "invalid" } };
 
   const counts = new Map<string, number>();
   for (const [, element, digits] of text.matchAll(/([A-Z][a-z]?)(\d*)/g)) {
@@ -54,10 +66,11 @@ export function parseFormula(input: string): ParseResult {
     return {
       ok: false,
       reason: `${unknown.join("・")} は扱えません。使えるのは H・${Object.keys(VALENCE).join("・")} です。`,
+      error: { kind: "unknown_atoms", atoms: unknown, supported: Object.keys(VALENCE).join("·") },
     };
 
   const heavy = [...counts.entries()].map(([element, count]) => ({ element, count }));
-  if (heavy.length === 0) return { ok: false, reason: "水素以外の原子が必要です。" };
+  if (heavy.length === 0) return { ok: false, reason: "水素以外の原子が必要です。", error: { kind: "no_heavy" } };
   return { ok: true, formula: { heavy, hydrogens } };
 }
 
@@ -77,7 +90,7 @@ export const DEFAULT_LIMITS: Limits = {
 };
 
 export type EnumerateResult =
-  | { ok: false; reason: string }
+  | { ok: false; reason: string; error: IsomerError }
   | {
       ok: true;
       smiles: string[];
@@ -123,18 +136,19 @@ export function enumerateIsomers(
     return {
       ok: false,
       reason: `重原子が ${totalHeavy} 個あります。この画面で扱えるのは ${limits.maxHeavy} 個までです。`,
+      error: { kind: "too_many", count: totalHeavy, max: limits.maxHeavy },
     };
 
   // 原子価の合計から、結合次数の合計 B を求める
   const valenceSum = formula.heavy.reduce((sum, h) => sum + VALENCE[h.element] * h.count, 0);
   const diff = valenceSum - formula.hydrogens;
   if (diff < 0 || diff % 2 !== 0)
-    return { ok: false, reason: "この分子式にあてはまる構造はありません（水素の数が合いません）。" };
+    return { ok: false, reason: "この分子式にあてはまる構造はありません（水素の数が合いません）。", error: { kind: "no_match_h" } };
   const totalBondOrder = diff / 2;
   if (totalHeavy > 1 && totalBondOrder < totalHeavy - 1)
-    return { ok: false, reason: "この分子式にあてはまる構造はありません（原子がつながりません）。" };
+    return { ok: false, reason: "この分子式にあてはまる構造はありません（原子がつながりません）。", error: { kind: "no_match_connect" } };
   if (totalHeavy === 1 && totalBondOrder !== 0)
-    return { ok: false, reason: "この分子式にあてはまる構造はありません。" };
+    return { ok: false, reason: "この分子式にあてはまる構造はありません。", error: { kind: "no_match" } };
 
   // 残っている元素の個数（元素ごと）
   const pool = formula.heavy.map((h) => ({ element: h.element, left: h.count }));

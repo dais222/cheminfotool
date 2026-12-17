@@ -1,5 +1,5 @@
-// 全ページ共通のヘッダーとフッター
 import "./style.css";
+import { locale, setLocale, applyI18n, onLocaleChange, t } from "./i18n";
 
 const base = import.meta.env.BASE_URL;
 
@@ -12,14 +12,31 @@ export function mountLayout(): void {
       <a href="${base}draw/">Draw</a>
       <a href="${base}generate/">Generate</a>
       <a href="${base}compare/">Compare</a>
-    </nav>`;
+    </nav>
+    <button class="lang-toggle" id="lang-toggle">${locale() === "ja" ? "EN" : "日本語"}</button>`;
   document.body.prepend(header);
 
   const footer = document.createElement("footer");
   footer.className = "site";
-  footer.innerHTML = `
-    表示される値は参考値です。医療・安全性の判断には使えません。 ·
-    <a href="${base}licenses/">ライセンス</a> ·
-    Powered by RDKit.js`;
   document.body.append(footer);
+
+  function renderFooter() {
+    footer.innerHTML =
+      `${t("footer.disclaimer")} · <a href="${base}licenses/">${t("nav.licenses")}</a> · Powered by RDKit.js`;
+  }
+  renderFooter();
+
+  applyI18n();
+
+  const langBtn = document.getElementById("lang-toggle") as HTMLButtonElement;
+  langBtn.addEventListener("click", () => {
+    const next = locale() === "ja" ? "en" : "ja";
+    setLocale(next);
+    langBtn.textContent = next === "ja" ? "EN" : "日本語";
+  });
+
+  onLocaleChange(() => {
+    langBtn.textContent = locale() === "ja" ? "EN" : "日本語";
+    renderFooter();
+  });
 }

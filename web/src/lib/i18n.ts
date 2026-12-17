@@ -1,0 +1,324 @@
+export type Locale = "ja" | "en";
+
+const TRANSLATIONS: Record<Locale, Record<string, string>> = {
+  ja: {
+    // layout
+    "nav.licenses": "ライセンス",
+    "footer.disclaimer":
+      "表示される値は参考値です。医療・安全性の判断には使えません。",
+
+    // home
+    "home.subtitle":
+      "ブラウザだけで動くケモインフォマティクスの遊び場。計算はすべてこの端末の中で行われます。",
+    "home.draw.desc":
+      "SMILES を入力すると、構造と物性値、Lipinski の 5 の法則をリアルタイムに表示します。",
+    "home.generate.desc":
+      "分子式を入力すると、その式にあてはまる構造（構造異性体）をすべて列挙します。",
+    "home.compare.desc":
+      "2 つの分子の似ている度合い（Tanimoto 係数）を計算します。",
+
+    // draw
+    "draw.subtitle":
+      "分子をマウスで描くか、SMILES を入力すると、物性値をこの端末の中で計算して表示します。",
+    "draw.smiles.placeholder": "例: CC(=O)Oc1ccccc1C(=O)O",
+    "draw.props.heading": "物性値",
+    "draw.lipinski.heading": "Lipinski の 5 の法則",
+    "draw.qed.heading": "薬らしさ（QED）",
+    "draw.qed.desc":
+      "0〜1 の値で、1 に近いほど「よくある薬に似ている」ことを表します。右端は各項目の望ましさ（0〜1）です。",
+    "draw.loading": "RDKit を読み込み中…",
+    "draw.canonical": "正規 SMILES: ",
+    "draw.prompt": "分子を描くか、SMILES を入力してください。",
+    "draw.invalid": "SMILES を読み取れませんでした。",
+    "draw.load_fail": "読み込みに失敗しました: {msg}",
+    "draw.example.0": "アスピリン",
+    "draw.example.1": "カフェイン",
+    "draw.example.2": "イブプロフェン",
+    "draw.example.3": "アセトアミノフェン",
+    "draw.example.4": "ベンゼン",
+
+    // generate
+    "generate.subtitle":
+      "分子式を入力すると、その式にあてはまる構造（構造異性体）をすべて列挙します。計算はこの端末の中で行います。重原子 10 個までが目安です。",
+    "generate.formula.label": "分子式",
+    "generate.formula.placeholder": "例: C4H10O",
+    "generate.run": "列挙する",
+    "generate.draw.summary": "分子を描いて分子式を取る",
+    "generate.draw.hint":
+      "描いた分子の分子式が上の欄に入ります。その異性体をすべて見られます。",
+    "generate.loading": "RDKit を読み込み中…",
+    "generate.running": "列挙中…",
+    "generate.count": "構造異性体は {count} 件です（{sec} 秒）。",
+    "generate.truncated":
+      "{count} 件まで見つけたところで打ち切りました（{sec} 秒）。これがすべてではありません。",
+    "generate.none": "この分子式にあてはまる構造は見つかりませんでした。",
+    "generate.more": "さらに表示（残り {count} 件）",
+    "generate.open_draw": "Draw で開く",
+    "generate.note":
+      "列挙するのは原子のつながり方の違い（構造異性体）だけです。立体異性体は区別しません。また、実際には不安定で存在しにくい構造も含まれます。",
+    "generate.editor.loading": "エディタを読み込み中…",
+    "generate.editor.load_fail": "エディタを読み込めませんでした: {msg}",
+    "generate.editor.formula": "分子式: {formula}",
+    "generate.editor.charged": "分子式: {formula} — 電荷のある分子は列挙できません。",
+    "generate.editor.fragmented":
+      "分子式: {formula} — 分子が {n} つに分かれています。1 つだけ描いてください。",
+    "generate.load_fail": "RDKit を読み込めませんでした: {msg}",
+    // parse/enumerate errors
+    "gen.err.empty": "分子式を入力してください。",
+    "gen.err.invalid": "分子式として読めません（例：C4H10O）。",
+    "gen.err.unknown_atoms": "{atoms} は扱えません。使えるのは H・{supported} です。",
+    "gen.err.no_heavy": "水素以外の原子が必要です。",
+    "gen.err.too_many": "重原子が {count} 個あります。この画面で扱えるのは {max} 個までです。",
+    "gen.err.no_match_h": "この分子式にあてはまる構造はありません（水素の数が合いません）。",
+    "gen.err.no_match_connect":
+      "この分子式にあてはまる構造はありません（原子がつながりません）。",
+    "gen.err.no_match": "この分子式にあてはまる構造はありません。",
+    "gen.err.rdkit_fail": "RDKit でエラーが発生しました。",
+
+    // compare
+    "compare.subtitle":
+      "2 つの分子の似ている度合い（Tanimoto 係数）を計算します。1.000 なら同じ、0.000 なら共通点なしです。構造はマウスで描けます。SMILES を打ち込んでも構いません。",
+    "compare.mol_a": "分子 A",
+    "compare.mol_b": "分子 B",
+    "compare.mol_a_aria": "分子 A の SMILES",
+    "compare.mol_b_aria": "分子 B の SMILES",
+    "compare.fp.label": "フィンガープリント",
+    "compare.swap": "左右を入れ替え",
+    "compare.all_fp": "ほかのフィンガープリントでの値",
+    "compare.note":
+      "Tanimoto 係数は、分子を部分構造の有無（フィンガープリント）に置き換えて、両方にあるものの割合を見た値です。選ぶフィンガープリントによって値は変わります。",
+    "compare.loading": "読み込み中…",
+    "compare.prompt": "分子を描くか、SMILES を入力してください。",
+    "compare.invalid": "SMILES を読み取れませんでした。",
+    "compare.load_fail": "読み込みに失敗しました: {msg}",
+    "compare.detail":
+      "共通のビット {common} 個 / 合計 {union} 個（A のみ {onlyA}、B のみ {onlyB}）",
+    "compare.example.0": "アスピリン / アセトアミノフェン",
+    "compare.example.1": "ベンゼン / ピリジン",
+    "compare.example.2": "カフェイン / テオフィリン",
+    "compare.example.3": "エタノール / オクタノール",
+
+    // properties
+    "prop.mw": "分子量",
+    "prop.logp": "cLogP（Crippen）",
+    "prop.tpsa": "TPSA（Å²）",
+    "prop.hbd": "水素結合ドナー",
+    "prop.hba": "水素結合アクセプター",
+    "prop.rotb": "回転可能結合",
+    "prop.rings": "環の数",
+    "prop.arings": "芳香環の数",
+    "prop.ha": "重原子数",
+    "prop.fsp3": "Fsp3",
+    "lip.ok": "OK",
+    "lip.over": "超過",
+    "lip.all_ok": "すべての条件を満たしています。",
+    "lip.violations": "{count} 項目が基準を超えています（1 項目までなら一般に許容とされます）。",
+
+    // qed
+    "qed.MW": "分子量",
+    "qed.ALOGP": "cLogP",
+    "qed.HBA": "水素結合アクセプター（QED）",
+    "qed.HBD": "水素結合ドナー",
+    "qed.PSA": "TPSA",
+    "qed.ROTB": "回転可能結合",
+    "qed.AROM": "芳香環",
+    "qed.ALERTS": "構造アラート",
+
+    // fingerprints
+    "fp.morgan": "Morgan（ECFP4 相当）",
+    "fp.rdkit": "RDKit（経路ベース）",
+    "fp.atompair": "Atom pair",
+    "fp.topological": "Topological torsion",
+    "fp.maccs": "MACCS keys（166 ビット）",
+    "fp.morgan.note": "各原子のまわりの環境を見る。最も広く使われる。",
+    "fp.rdkit.note": "分子内の経路をたどる。骨格の近さを見る。",
+    "fp.atompair.note": "2 原子の組と距離を見る。",
+    "fp.topological.note": "4 原子のつながり（ねじれ）を見る。",
+    "fp.maccs.note": "あらかじめ決めた 166 個の部分構造の有無。",
+  },
+
+  en: {
+    // layout
+    "nav.licenses": "Licenses",
+    "footer.disclaimer":
+      "Values shown are for reference only. Do not use for medical or safety decisions.",
+
+    // home
+    "home.subtitle":
+      "A cheminformatics playground that runs entirely in the browser. All computation happens on your own machine.",
+    "home.draw.desc":
+      "Enter a SMILES string to see the structure, molecular properties and Lipinski's Rule of Five in real time.",
+    "home.generate.desc":
+      "Enter a molecular formula to enumerate all constitutional isomers that fit it.",
+    "home.compare.desc":
+      "Compute the Tanimoto similarity coefficient between two molecules.",
+
+    // draw
+    "draw.subtitle":
+      "Draw a molecule or type a SMILES string to compute properties in your browser.",
+    "draw.smiles.placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
+    "draw.props.heading": "Properties",
+    "draw.lipinski.heading": "Lipinski's Rule of Five",
+    "draw.qed.heading": "Drug-likeness (QED)",
+    "draw.qed.desc":
+      "Score from 0 to 1; closer to 1 means more drug-like. The right column shows the desirability of each property (0–1).",
+    "draw.loading": "Loading RDKit…",
+    "draw.canonical": "Canonical SMILES: ",
+    "draw.prompt": "Draw a molecule or enter a SMILES string.",
+    "draw.invalid": "Could not parse SMILES.",
+    "draw.load_fail": "Failed to load: {msg}",
+    "draw.example.0": "Aspirin",
+    "draw.example.1": "Caffeine",
+    "draw.example.2": "Ibuprofen",
+    "draw.example.3": "Acetaminophen",
+    "draw.example.4": "Benzene",
+
+    // generate
+    "generate.subtitle":
+      "Enter a molecular formula to enumerate all constitutional isomers. Runs in the browser. Up to 10 heavy atoms is practical.",
+    "generate.formula.label": "Formula",
+    "generate.formula.placeholder": "e.g. C4H10O",
+    "generate.run": "Enumerate",
+    "generate.draw.summary": "Draw a molecule to get its formula",
+    "generate.draw.hint":
+      "The drawn molecule's formula fills the field above, so you can enumerate its isomers.",
+    "generate.loading": "Loading RDKit…",
+    "generate.running": "Enumerating…",
+    "generate.count": "{count} constitutional isomer(s) found ({sec} s).",
+    "generate.truncated":
+      "Search stopped after {count} structures ({sec} s); there may be more.",
+    "generate.none": "No matching structures found.",
+    "generate.more": "Show more ({count} remaining)",
+    "generate.open_draw": "Open in Draw",
+    "generate.note":
+      "Only constitutional isomers (connectivity differences) are enumerated. Stereoisomers are not distinguished. Some structures may be unstable in practice.",
+    "generate.editor.loading": "Loading editor…",
+    "generate.editor.load_fail": "Could not load editor: {msg}",
+    "generate.editor.formula": "Formula: {formula}",
+    "generate.editor.charged": "Formula: {formula} — Cannot enumerate charged molecules.",
+    "generate.editor.fragmented":
+      "Formula: {formula} — {n} fragments detected; draw only one molecule.",
+    "generate.load_fail": "Could not load RDKit: {msg}",
+    // parse/enumerate errors
+    "gen.err.empty": "Enter a molecular formula.",
+    "gen.err.invalid": "Could not parse formula (e.g. C4H10O).",
+    "gen.err.unknown_atoms": "{atoms} not supported. Supported atoms: H, {supported}.",
+    "gen.err.no_heavy": "At least one non-hydrogen atom is required.",
+    "gen.err.too_many": "Formula has {count} heavy atoms; this tool handles up to {max}.",
+    "gen.err.no_match_h": "No matching structures (hydrogen count is inconsistent).",
+    "gen.err.no_match_connect": "No matching structures (atoms cannot be connected).",
+    "gen.err.no_match": "No matching structures.",
+    "gen.err.rdkit_fail": "RDKit error.",
+
+    // compare
+    "compare.subtitle":
+      "Compute the Tanimoto similarity between two molecules. 1.000 means identical, 0.000 means nothing in common. Draw or type SMILES.",
+    "compare.mol_a": "Molecule A",
+    "compare.mol_b": "Molecule B",
+    "compare.mol_a_aria": "Molecule A SMILES",
+    "compare.mol_b_aria": "Molecule B SMILES",
+    "compare.fp.label": "Fingerprint",
+    "compare.swap": "Swap A ↔ B",
+    "compare.all_fp": "Other fingerprints",
+    "compare.note":
+      "Tanimoto similarity compares the fraction of shared features between two fingerprint bit vectors. The value depends on which fingerprint you choose.",
+    "compare.loading": "Loading…",
+    "compare.prompt": "Draw a molecule or enter a SMILES string.",
+    "compare.invalid": "Could not parse SMILES.",
+    "compare.load_fail": "Failed to load: {msg}",
+    "compare.detail":
+      "{common} bits in common / {union} total (A only: {onlyA}, B only: {onlyB})",
+    "compare.example.0": "Aspirin / Acetaminophen",
+    "compare.example.1": "Benzene / Pyridine",
+    "compare.example.2": "Caffeine / Theophylline",
+    "compare.example.3": "Ethanol / Octanol",
+
+    // properties
+    "prop.mw": "Mol. weight",
+    "prop.logp": "cLogP (Crippen)",
+    "prop.tpsa": "TPSA (Å²)",
+    "prop.hbd": "HB donors",
+    "prop.hba": "HB acceptors",
+    "prop.rotb": "Rotatable bonds",
+    "prop.rings": "Rings",
+    "prop.arings": "Aromatic rings",
+    "prop.ha": "Heavy atoms",
+    "prop.fsp3": "Fsp3",
+    "lip.ok": "OK",
+    "lip.over": "Over",
+    "lip.all_ok": "All rules satisfied.",
+    "lip.violations": "{count} rule(s) violated (up to 1 is generally acceptable).",
+
+    // qed
+    "qed.MW": "Mol. weight",
+    "qed.ALOGP": "cLogP",
+    "qed.HBA": "HB acceptors (QED)",
+    "qed.HBD": "HB donors",
+    "qed.PSA": "TPSA",
+    "qed.ROTB": "Rotatable bonds",
+    "qed.AROM": "Aromatic rings",
+    "qed.ALERTS": "Structural alerts",
+
+    // fingerprints
+    "fp.morgan": "Morgan (ECFP4)",
+    "fp.rdkit": "RDKit (path-based)",
+    "fp.atompair": "Atom pair",
+    "fp.topological": "Topological torsion",
+    "fp.maccs": "MACCS keys (166 bits)",
+    "fp.morgan.note": "Circular fingerprint encoding atom environments. Most widely used.",
+    "fp.rdkit.note": "Path-based fingerprint. Sensitive to scaffold similarity.",
+    "fp.atompair.note": "Encodes atom-pair features with their graph distance.",
+    "fp.topological.note": "Encodes four-atom torsion paths.",
+    "fp.maccs.note": "Presence/absence of 166 predefined SMARTS patterns.",
+  },
+};
+
+let _locale: Locale = (() => {
+  const stored = localStorage.getItem("cheminfotool.locale") as Locale | null;
+  if (stored === "ja" || stored === "en") return stored;
+  return navigator.language.startsWith("en") ? "en" : "ja";
+})();
+
+const _callbacks = new Set<() => void>();
+
+export function locale(): Locale {
+  return _locale;
+}
+
+export function t(key: string, vars?: Record<string, string | number>): string {
+  let str =
+    (TRANSLATIONS[_locale] as Record<string, string>)[key] ??
+    (TRANSLATIONS.ja as Record<string, string>)[key] ??
+    key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, String(v));
+    }
+  }
+  return str;
+}
+
+export function setLocale(l: Locale): void {
+  if (l === _locale) return;
+  _locale = l;
+  localStorage.setItem("cheminfotool.locale", l);
+  applyI18n();
+  _callbacks.forEach((cb) => cb());
+}
+
+export function onLocaleChange(cb: () => void): void {
+  _callbacks.add(cb);
+}
+
+export function applyI18n(): void {
+  document.documentElement.lang = _locale;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-i18n]")) {
+    el.textContent = t(el.dataset.i18n!);
+  }
+  for (const el of document.querySelectorAll<HTMLInputElement>("[data-i18n-ph]")) {
+    el.placeholder = t(el.dataset.i18nPh!);
+  }
+  for (const el of document.querySelectorAll<HTMLElement>("[data-i18n-al]")) {
+    el.setAttribute("aria-label", t(el.dataset.i18nAl!));
+  }
+}

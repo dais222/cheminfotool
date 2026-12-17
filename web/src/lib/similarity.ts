@@ -6,21 +6,13 @@ import type { Mol } from "./rdkit";
 
 export type FingerprintKind = "morgan" | "rdkit" | "atompair" | "topological" | "maccs";
 
-export const FINGERPRINT_LABELS: Record<FingerprintKind, string> = {
-  morgan: "Morgan（ECFP4 相当）",
-  rdkit: "RDKit（経路ベース）",
-  atompair: "Atom pair",
-  topological: "Topological torsion",
-  maccs: "MACCS keys（166 ビット）",
-};
-
-export const FINGERPRINT_NOTES: Record<FingerprintKind, string> = {
-  morgan: "各原子のまわりの環境を見る。最も広く使われる。",
-  rdkit: "分子内の経路をたどる。骨格の近さを見る。",
-  atompair: "2 原子の組と距離を見る。",
-  topological: "4 原子のつながり（ねじれ）を見る。",
-  maccs: "あらかじめ決めた 166 個の部分構造の有無。",
-};
+export const FINGERPRINT_KINDS: FingerprintKind[] = [
+  "morgan",
+  "rdkit",
+  "atompair",
+  "topological",
+  "maccs",
+];
 
 const BIT_COUNT = new Uint8Array(256);
 for (let i = 0; i < 256; i++) BIT_COUNT[i] = (i & 1) + BIT_COUNT[i >> 1];

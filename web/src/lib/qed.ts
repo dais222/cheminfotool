@@ -169,17 +169,6 @@ const ADS: Record<QedKey, AdsParameter> = {
 
 export type QedKey = "MW" | "ALOGP" | "HBA" | "HBD" | "PSA" | "ROTB" | "AROM" | "ALERTS";
 
-export const QED_LABELS: Record<QedKey, string> = {
-  MW: "分子量",
-  ALOGP: "cLogP",
-  HBA: "水素結合アクセプター",
-  HBD: "水素結合ドナー",
-  PSA: "TPSA",
-  ROTB: "回転可能結合",
-  AROM: "芳香環の数",
-  ALERTS: "構造アラート",
-};
-
 /** 重みつき平均に使う重み（RDKit の WEIGHT_MEAN と同じ） */
 const WEIGHTS: Record<QedKey, number> = {
   MW: 0.66,

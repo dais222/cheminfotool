@@ -8,42 +8,36 @@
   <body>
     <main>
       <h1>Compare</h1>
-      <p class="muted">
-        2 つの分子の似ている度合い（Tanimoto 係数）を計算します。1.000 なら同じ、0.000 なら共通点なしです。
-        構造はマウスで描けます。SMILES を打ち込んでも構いません。
-      </p>
+      <p class="muted" data-i18n="compare.subtitle">2 つの分子の似ている度合い（Tanimoto 係数）を計算します。1.000 なら同じ、0.000 なら共通点なしです。構造はマウスで描けます。SMILES を打ち込んでも構いません。</p>
       <div id="examples" class="examples"></div>
-      <div class="examples"><button id="swap" type="button">左右を入れ替え</button></div>
+      <div class="examples"><button id="swap" type="button" data-i18n="compare.swap">左右を入れ替え</button></div>
       <div class="cmp-layout">
         <section class="card">
-          <label for="smiles-a">分子 A</label>
+          <label for="smiles-a" data-i18n="compare.mol_a">分子 A</label>
           <div id="editor-a" class="editor-box"></div>
-          <input id="smiles-a" type="text" spellcheck="false" autocomplete="off" aria-label="分子 A の SMILES" />
-          <p id="status-a" class="muted small" role="status">読み込み中…</p>
+          <input id="smiles-a" type="text" spellcheck="false" autocomplete="off" data-i18n-al="compare.mol_a_aria" aria-label="分子 A の SMILES" />
+          <p id="status-a" class="muted small" role="status"></p>
         </section>
         <section class="card">
-          <label for="smiles-b">分子 B</label>
+          <label for="smiles-b" data-i18n="compare.mol_b">分子 B</label>
           <div id="editor-b" class="editor-box"></div>
-          <input id="smiles-b" type="text" spellcheck="false" autocomplete="off" aria-label="分子 B の SMILES" />
+          <input id="smiles-b" type="text" spellcheck="false" autocomplete="off" data-i18n-al="compare.mol_b_aria" aria-label="分子 B の SMILES" />
           <p id="status-b" class="muted small" role="status"></p>
         </section>
       </div>
       <section class="card sim-card">
         <div class="sim-head">
-          <label for="kind">フィンガープリント</label>
+          <label for="kind" data-i18n="compare.fp.label">フィンガープリント</label>
           <select id="kind"></select>
           <span id="kind-note" class="muted small"></span>
         </div>
         <p id="value" class="sim-value muted">—</p>
         <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
         <p id="detail" class="muted small"></p>
-        <h2>ほかのフィンガープリントでの値</h2>
+        <h2 data-i18n="compare.all_fp">ほかのフィンガープリントでの値</h2>
         <table class="props" id="all-kinds"></table>
       </section>
-      <p class="muted small">
-        Tanimoto 係数は、分子を部分構造の有無（フィンガープリント）に置き換えて、
-        両方にあるものの割合を見た値です。選ぶフィンガープリントによって値は変わります。
-      </p>
+      <p class="muted small" data-i18n="compare.note">Tanimoto 係数は、分子を部分構造の有無（フィンガープリント）に置き換えて、両方にあるものの割合を見た値です。選ぶフィンガープリントによって値は変わります。</p>
     </main>
     <script type="module" src="/src/compare.ts"></script>
   </body>

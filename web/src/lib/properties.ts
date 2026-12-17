@@ -1,5 +1,5 @@
-// 物性値と Lipinski の 5 の法則（Draw と Puzzle で共有）
 import type { Mol } from "./rdkit";
+import { t } from "./i18n";
 
 export interface Properties {
   mw: number;
@@ -39,9 +39,9 @@ export interface Rule {
 
 export function lipinski(p: Properties): Rule[] {
   return [
-    { label: "分子量", value: p.mw, limit: "≤ 500", ok: p.mw <= 500 },
-    { label: "cLogP", value: p.logp, limit: "≤ 5", ok: p.logp <= 5 },
-    { label: "水素結合ドナー", value: p.hbd, limit: "≤ 5", ok: p.hbd <= 5 },
-    { label: "水素結合アクセプター", value: p.hba, limit: "≤ 10", ok: p.hba <= 10 },
+    { label: t("prop.mw"), value: p.mw, limit: "≤ 500", ok: p.mw <= 500 },
+    { label: t("prop.logp"), value: p.logp, limit: "≤ 5", ok: p.logp <= 5 },
+    { label: t("prop.hbd"), value: p.hbd, limit: "≤ 5", ok: p.hbd <= 5 },
+    { label: t("prop.hba"), value: p.hba, limit: "≤ 10", ok: p.hba <= 10 },
   ];
 }

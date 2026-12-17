@@ -2,16 +2,17 @@ import { mountLayout } from "./lib/layout";
 import { loadRDKit, parseMol, type RDKit } from "./lib/rdkit";
 import { loadEditor, createEditor, type EditorHandle } from "./lib/editor";
 import { computeProperties, lipinski, type Properties } from "./lib/properties";
-import { computeQed, QED_KEYS, QED_LABELS } from "./lib/qed";
+import { computeQed, QED_KEYS } from "./lib/qed";
+import { t, onLocaleChange } from "./lib/i18n";
 
 mountLayout();
 
 const EXAMPLES: [string, string][] = [
-  ["アスピリン", "CC(=O)Oc1ccccc1C(=O)O"],
-  ["カフェイン", "Cn1cnc2c1c(=O)n(C)c(=O)n2C"],
-  ["イブプロフェン", "CC(C)Cc1ccc(cc1)C(C)C(=O)O"],
-  ["アセトアミノフェン", "CC(=O)Nc1ccc(O)cc1"],
-  ["ベンゼン", "c1ccccc1"],
+  ["draw.example.0", "CC(=O)Oc1ccccc1C(=O)O"],
+  ["draw.example.1", "Cn1cnc2c1c(=O)n(C)c(=O)n2C"],
+  ["draw.example.2", "CC(C)Cc1ccc(cc1)C(C)C(=O)O"],
+  ["draw.example.3", "CC(=O)Nc1ccc(O)cc1"],
+  ["draw.example.4", "c1ccccc1"],
 ];
 
 const input = document.getElementById("smiles") as HTMLInputElement;
@@ -24,19 +25,23 @@ const lipinskiSummary = document.getElementById("lipinski-summary")!;
 const qedValue = document.getElementById("qed-value")!;
 const qedBar = document.getElementById("qed-bar-fill")!;
 const qedTable = document.getElementById("qed-table") as HTMLTableElement;
+const examplesDiv = document.getElementById("examples")!;
 
-const examples = document.getElementById("examples")!;
-for (const [name, smi] of EXAMPLES) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = name;
-  b.addEventListener("click", () => {
-    input.value = smi;
-    editor?.set(smi);
-    update();
-  });
-  examples.append(b);
+function buildExamples() {
+  examplesDiv.replaceChildren();
+  for (const [key, smi] of EXAMPLES) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t(key);
+    b.addEventListener("click", () => {
+      input.value = smi;
+      editor?.set(smi);
+      update();
+    });
+    examplesDiv.append(b);
+  }
 }
+buildExamples();
 
 const fmt = (v: number, digits = 2) => (Number.isInteger(v) ? String(v) : v.toFixed(digits));
 
@@ -58,16 +63,16 @@ function row(label: string, value: string, extra = ""): HTMLTableRowElement {
 
 function showProps(p: Properties) {
   propsTable.replaceChildren(
-    row("分子量", fmt(p.mw)),
-    row("cLogP（Crippen）", fmt(p.logp)),
-    row("TPSA（Å²）", fmt(p.tpsa)),
-    row("水素結合ドナー", fmt(p.hbd)),
-    row("水素結合アクセプター", fmt(p.hba)),
-    row("回転可能結合", fmt(p.rotb)),
-    row("環の数", fmt(p.rings)),
-    row("芳香環の数", fmt(p.aromaticRings)),
-    row("重原子数", fmt(p.heavyAtoms)),
-    row("Fsp3", fmt(p.fsp3)),
+    row(t("prop.mw"), fmt(p.mw)),
+    row(t("prop.logp"), fmt(p.logp)),
+    row(t("prop.tpsa"), fmt(p.tpsa)),
+    row(t("prop.hbd"), fmt(p.hbd)),
+    row(t("prop.hba"), fmt(p.hba)),
+    row(t("prop.rotb"), fmt(p.rotb)),
+    row(t("prop.rings"), fmt(p.rings)),
+    row(t("prop.arings"), fmt(p.aromaticRings)),
+    row(t("prop.ha"), fmt(p.heavyAtoms)),
+    row(t("prop.fsp3"), fmt(p.fsp3)),
   );
   const rules = lipinski(p);
   lipinskiTable.replaceChildren(
@@ -75,7 +80,7 @@ function showProps(p: Properties) {
       const tr = row(r.label, fmt(r.value), r.limit);
       const mark = document.createElement("td");
       mark.className = r.ok ? "ok" : "ng";
-      mark.textContent = r.ok ? "OK" : "超過";
+      mark.textContent = r.ok ? t("lip.ok") : t("lip.over");
       tr.append(mark);
       return tr;
     }),
@@ -84,8 +89,8 @@ function showProps(p: Properties) {
   lipinskiSummary.className = violations <= 1 ? "ok" : "ng";
   lipinskiSummary.textContent =
     violations === 0
-      ? "すべての条件を満たしています。"
-      : `${violations} 項目が基準を超えています（1 項目までなら一般に許容とされます）。`;
+      ? t("lip.all_ok")
+      : t("lip.violations", { count: violations });
 }
 
 function showQed(mol: Parameters<typeof computeProperties>[0]) {
@@ -96,14 +101,14 @@ function showQed(mol: Parameters<typeof computeProperties>[0]) {
     ...QED_KEYS.map((key) => {
       const tr = document.createElement("tr");
       const label = document.createElement("td");
-      label.textContent = QED_LABELS[key];
+      label.textContent = t("qed." + key);
       const raw = document.createElement("td");
       raw.className = "num";
       raw.textContent = fmt(properties[key]);
-      const good = document.createElement("td");
-      good.className = "num";
-      good.textContent = desirability[key].toFixed(2);
-      tr.append(label, raw, good);
+      const des = document.createElement("td");
+      des.className = "num";
+      des.textContent = fmt(desirability[key]);
+      tr.append(label, raw, des);
       return tr;
     }),
   );
@@ -126,18 +131,27 @@ let editor: EditorHandle | null = null;
 function update() {
   if (!rdkit) return;
   const smiles = input.value;
-  if (!smiles.trim()) return clear("分子を描くか、SMILES を入力してください。");
+  if (!smiles.trim()) return clear(t("draw.prompt"));
   const mol = parseMol(rdkit, smiles);
-  if (!mol) return clear("SMILES を読み取れませんでした。");
+  if (!mol) return clear(t("draw.invalid"));
   try {
     status.textContent = "";
-    canonical.textContent = `正規 SMILES: ${mol.get_smiles()}`;
+    canonical.textContent = t("draw.canonical") + mol.get_smiles();
     showProps(computeProperties(mol));
     showQed(mol);
   } finally {
     mol.delete();
   }
 }
+
+onLocaleChange(() => {
+  buildExamples();
+  if (!rdkit) {
+    status.textContent = t("draw.loading");
+    return;
+  }
+  if (input.value.trim()) update();
+});
 
 let timer: number | undefined;
 input.addEventListener("input", () => {
@@ -147,6 +161,8 @@ input.addEventListener("input", () => {
     update();
   }, 250);
 });
+
+status.textContent = t("draw.loading");
 
 Promise.all([loadRDKit(), loadEditor()])
   .then(([m]) => {
@@ -165,4 +181,6 @@ Promise.all([loadRDKit(), loadEditor()])
     editor.set(input.value);
     update();
   })
-  .catch((e) => clear(`読み込みに失敗しました: ${e instanceof Error ? e.message : e}`));
+  .catch((e) =>
+    clear(t("draw.load_fail", { msg: e instanceof Error ? e.message : String(e) })),
+  );

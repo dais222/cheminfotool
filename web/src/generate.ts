@@ -1,15 +1,14 @@
 import { mountLayout } from "./lib/layout";
 import { loadRDKit, withMol, type RDKit } from "./lib/rdkit";
-import { parseFormula, enumerateIsomers, molecularFormula, DEFAULT_LIMITS } from "./lib/isomers";
+import { parseFormula, enumerateIsomers, molecularFormula, DEFAULT_LIMITS, type IsomerError } from "./lib/isomers";
 import { loadEditor, createEditor } from "./lib/editor";
+import { t, onLocaleChange } from "./lib/i18n";
 
 mountLayout();
 
 const EXAMPLES = ["C4H10", "C4H10O", "C5H12", "C3H6O", "C6H14", "C6H6", "C5H5N"];
 
-/** 一度に表示する件数 */
 const PAGE = 60;
-/** 計算を打ち切るまでの時間 */
 const TIME_LIMIT_MS = 10_000;
 
 const input = document.getElementById("formula") as HTMLInputElement;
@@ -18,7 +17,7 @@ const status = document.getElementById("status")!;
 const summary = document.getElementById("summary")!;
 const results = document.getElementById("results")!;
 const moreButton = document.getElementById("more") as HTMLButtonElement;
-const examples = document.getElementById("examples")!;
+const examplesDiv = document.getElementById("examples")!;
 const editorDetails = document.querySelector(".draw-formula") as HTMLDetailsElement;
 const editorBox = document.getElementById("editor")!;
 const formulaFromEditor = document.getElementById("formula-from-editor")!;
@@ -27,6 +26,8 @@ let editorReady = false;
 let rdkit: RDKit | null = null;
 let current: string[] = [];
 let shown = 0;
+let lastSeconds = "0.0";
+let lastTruncated = false;
 
 for (const f of EXAMPLES) {
   const b = document.createElement("button");
@@ -36,7 +37,20 @@ for (const f of EXAMPLES) {
     input.value = f;
     run();
   });
-  examples.append(b);
+  examplesDiv.append(b);
+}
+
+function translateError(error: IsomerError): string {
+  switch (error.kind) {
+    case "empty": return t("gen.err.empty");
+    case "invalid": return t("gen.err.invalid");
+    case "unknown_atoms": return t("gen.err.unknown_atoms", { atoms: error.atoms.join("・"), supported: error.supported });
+    case "no_heavy": return t("gen.err.no_heavy");
+    case "too_many": return t("gen.err.too_many", { count: error.count, max: error.max });
+    case "no_match_h": return t("gen.err.no_match_h");
+    case "no_match_connect": return t("gen.err.no_match_connect");
+    case "no_match": return t("gen.err.no_match");
+  }
 }
 
 function card(smiles: string, index: number): HTMLElement {
@@ -45,7 +59,6 @@ function card(smiles: string, index: number): HTMLElement {
   const pic = document.createElement("div");
   pic.className = "iso-pic";
   if (rdkit) {
-    // RDKit が生成する SVG（入力値は埋め込まれない）
     pic.innerHTML = withMol(rdkit, smiles, (mol) => mol.get_svg(220, 170)) ?? "";
   }
   const caption = document.createElement("figcaption");
@@ -57,7 +70,7 @@ function card(smiles: string, index: number): HTMLElement {
   text.textContent = smiles;
   const link = document.createElement("a");
   link.href = `${import.meta.env.BASE_URL}draw/#${encodeURIComponent(smiles)}`;
-  link.textContent = "Draw で開く";
+  link.textContent = t("generate.open_draw");
   link.className = "iso-link";
   caption.append(no, text, link);
   el.append(pic, caption);
@@ -71,7 +84,20 @@ function showMore() {
   results.append(frag);
   shown += next.length;
   moreButton.hidden = shown >= current.length;
-  moreButton.textContent = `さらに表示（残り ${current.length - shown} 件）`;
+  if (!moreButton.hidden) {
+    moreButton.textContent = t("generate.more", { count: current.length - shown });
+  }
+}
+
+function updateSummary() {
+  if (current.length === 0) return;
+  summary.textContent = lastTruncated
+    ? t("generate.truncated", { count: current.length, sec: lastSeconds })
+    : t("generate.count", { count: current.length, sec: lastSeconds });
+  summary.className = lastTruncated ? "ng" : "ok";
+  if (!moreButton.hidden) {
+    moreButton.textContent = t("generate.more", { count: current.length - shown });
+  }
 }
 
 function run() {
@@ -85,14 +111,13 @@ function run() {
 
   if (!parsed.ok) {
     status.className = "ng";
-    status.textContent = parsed.reason;
+    status.textContent = translateError(parsed.error);
     return;
   }
 
   status.className = "muted";
-  status.textContent = "計算中…";
+  status.textContent = t("generate.running");
 
-  // 先に「計算中」を描画してから、重い処理に入る
   setTimeout(() => {
     const started = performance.now();
     const deadline = started + TIME_LIMIT_MS;
@@ -106,24 +131,23 @@ function run() {
 
     if (!result.ok) {
       status.className = "ng";
-      status.textContent = result.reason;
+      status.textContent = translateError(result.error);
       return;
     }
 
     current = result.smiles;
+    lastSeconds = seconds;
+    lastTruncated = result.truncated;
     status.className = "muted";
     status.textContent = "";
 
     if (current.length === 0) {
       status.className = "ng";
-      status.textContent = "この分子式にあてはまる構造は見つかりませんでした。";
+      status.textContent = t("generate.none");
       return;
     }
 
-    summary.textContent = result.truncated
-      ? `${current.length} 件まで見つけたところで打ち切りました（${seconds} 秒）。これがすべてではありません。`
-      : `構造異性体は ${current.length} 件です（${seconds} 秒）。`;
-    summary.className = result.truncated ? "ng" : "ok";
+    updateSummary();
     showMore();
   }, 20);
 }
@@ -134,14 +158,12 @@ input.addEventListener("keydown", (e) => {
 });
 moreButton.addEventListener("click", showMore);
 
-/** 「分子を描いて分子式を取る」を開いたときに、はじめてエディタを読み込む */
 editorDetails.addEventListener("toggle", openEditor);
 
 function openEditor() {
-  // RDKit がまだなら、読み込みが終わったときにもう一度ここへ来る
   if (!editorDetails.open || editorReady || !rdkit) return;
   editorReady = true;
-  formulaFromEditor.textContent = "エディタを読み込み中…";
+  formulaFromEditor.textContent = t("generate.editor.loading");
   loadEditor()
     .then(() => {
       formulaFromEditor.textContent = "";
@@ -154,14 +176,14 @@ function openEditor() {
           try {
             const info = molecularFormula(mol.get_json());
             if (info.charge !== 0) {
-              formulaFromEditor.textContent = `分子式: ${info.formula} — 電荷のある分子は列挙できません。`;
+              formulaFromEditor.textContent = t("generate.editor.charged", { formula: info.formula });
               return;
             }
             if (info.fragments > 1) {
-              formulaFromEditor.textContent = `分子式: ${info.formula} — 分子が ${info.fragments} つに分かれています。1 つだけ描いてください。`;
+              formulaFromEditor.textContent = t("generate.editor.fragmented", { formula: info.formula, n: info.fragments });
               return;
             }
-            formulaFromEditor.textContent = `分子式: ${info.formula}`;
+            formulaFromEditor.textContent = t("generate.editor.formula", { formula: info.formula });
             input.value = info.formula;
             run();
           } finally {
@@ -172,9 +194,19 @@ function openEditor() {
     })
     .catch((e) => {
       editorReady = false;
-      formulaFromEditor.textContent = `エディタを読み込めませんでした: ${e instanceof Error ? e.message : e}`;
+      formulaFromEditor.textContent = t("generate.editor.load_fail", { msg: e instanceof Error ? e.message : String(e) });
     });
 }
+
+onLocaleChange(() => {
+  updateSummary();
+  // Re-render "Open in Draw" links in existing cards
+  for (const link of results.querySelectorAll<HTMLAnchorElement>("a.iso-link")) {
+    link.textContent = t("generate.open_draw");
+  }
+});
+
+status.textContent = t("generate.loading");
 
 loadRDKit()
   .then((m) => {
@@ -189,5 +221,5 @@ loadRDKit()
   })
   .catch((e) => {
     status.className = "ng";
-    status.textContent = `RDKit を読み込めませんでした: ${e}`;
+    status.textContent = t("generate.load_fail", { msg: String(e) });
   });

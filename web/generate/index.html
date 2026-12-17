@@ -8,30 +8,24 @@
   <body>
     <main>
       <h1>Generate</h1>
-      <p class="muted">
-        分子式を入力すると、その式にあてはまる構造（構造異性体）をすべて列挙します。
-        計算はこの端末の中で行います。重原子 10 個までが目安です。
-      </p>
+      <p class="muted" data-i18n="generate.subtitle">分子式を入力すると、その式にあてはまる構造（構造異性体）をすべて列挙します。計算はこの端末の中で行います。重原子 10 個までが目安です。</p>
       <div class="gen-form">
-        <label for="formula">分子式</label>
-        <input id="formula" type="text" spellcheck="false" autocomplete="off" placeholder="例: C4H10O" />
-        <button id="run" type="button" disabled>列挙する</button>
+        <label for="formula" data-i18n="generate.formula.label">分子式</label>
+        <input id="formula" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="generate.formula.placeholder" placeholder="例: C4H10O" />
+        <button id="run" type="button" disabled data-i18n="generate.run">列挙する</button>
       </div>
       <div id="examples" class="examples"></div>
       <details class="draw-formula">
-        <summary>分子を描いて分子式を取る</summary>
-        <p class="muted small">描いた分子の分子式が上の欄に入ります。その異性体をすべて見られます。</p>
+        <summary data-i18n="generate.draw.summary">分子を描いて分子式を取る</summary>
+        <p class="muted small" data-i18n="generate.draw.hint">描いた分子の分子式が上の欄に入ります。その異性体をすべて見られます。</p>
         <div id="editor" class="editor-box"></div>
         <p id="formula-from-editor" class="muted mono small"></p>
       </details>
-      <p id="status" class="muted" role="status">RDKit を読み込み中…</p>
+      <p id="status" class="muted" role="status"></p>
       <p id="summary" role="status"></p>
       <div id="results" class="iso-grid"></div>
       <button id="more" type="button" class="more" hidden></button>
-      <p class="muted small">
-        列挙するのは原子のつながり方の違い（構造異性体）だけです。立体異性体は区別しません。
-        また、実際には不安定で存在しにくい構造も含まれます。
-      </p>
+      <p class="muted small" data-i18n="generate.note">列挙するのは原子のつながり方の違い（構造異性体）だけです。立体異性体は区別しません。また、実際には不安定で存在しにくい構造も含まれます。</p>
     </main>
     <script type="module" src="/src/generate.ts"></script>
   </body>
