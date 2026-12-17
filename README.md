@@ -51,9 +51,8 @@ npm run dev     # local dev server
 
 - **No external CDNs.** The RDKit.js WebAssembly, the structure editor, fonts and icons are
   all bundled, so the site keeps working regardless of what happens to third-party hosts.
-- **No server-side work.** Anything too heavy for the browser is precomputed in `scripts/`
-  and shipped as JSON.
-- **Base path.** Pages serves the site from `https://<user>.github.io/cheminfotool/`, so
+- **No server-side work.** All computation runs in the browser.
+- **Base path.** Pages serves the site from `https://dais222.github.io/cheminfotool/`, so
   Vite's `base` is `/cheminfotool/`.
 - **One HTML file per page.** Pages cannot rewrite URLs, so a single-page router would 404
   on direct links; the app is a Vite multi-page build instead.
