@@ -1,5 +1,7 @@
 # cheminfotool
 
+**https://dais222.github.io/cheminfotool/**
+
 A cheminformatics playground that runs entirely in the browser. No server, no backend:
 every calculation happens on your own machine, and the site is served as static files
 from GitHub Pages.
