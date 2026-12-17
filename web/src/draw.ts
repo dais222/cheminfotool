@@ -1,5 +1,6 @@
 import { mountLayout } from "./lib/layout";
 import { loadRDKit, parseMol, type RDKit } from "./lib/rdkit";
+import { loadEditor, createEditor, type EditorHandle } from "./lib/editor";
 import { computeProperties, lipinski, type Properties } from "./lib/properties";
 import { computeQed, QED_KEYS, QED_LABELS } from "./lib/qed";
 
@@ -15,7 +16,7 @@ const EXAMPLES: [string, string][] = [
 
 const input = document.getElementById("smiles") as HTMLInputElement;
 const status = document.getElementById("status")!;
-const structure = document.getElementById("structure")!;
+const editorBox = document.getElementById("editor")!;
 const canonical = document.getElementById("canonical")!;
 const propsTable = document.getElementById("props") as HTMLTableElement;
 const lipinskiTable = document.getElementById("lipinski") as HTMLTableElement;
@@ -31,6 +32,7 @@ for (const [name, smi] of EXAMPLES) {
   b.textContent = name;
   b.addEventListener("click", () => {
     input.value = smi;
+    editor?.set(smi);
     update();
   });
   examples.append(b);
@@ -109,7 +111,6 @@ function showQed(mol: Parameters<typeof computeProperties>[0]) {
 
 function clear(message: string) {
   status.textContent = message;
-  structure.replaceChildren();
   canonical.textContent = "";
   propsTable.replaceChildren();
   lipinskiTable.replaceChildren();
@@ -120,18 +121,17 @@ function clear(message: string) {
 }
 
 let rdkit: RDKit | null = null;
+let editor: EditorHandle | null = null;
 
 function update() {
   if (!rdkit) return;
   const smiles = input.value;
-  if (!smiles.trim()) return clear("SMILES を入力してください。");
+  if (!smiles.trim()) return clear("分子を描くか、SMILES を入力してください。");
   const mol = parseMol(rdkit, smiles);
   if (!mol) return clear("SMILES を読み取れませんでした。");
   try {
     status.textContent = "";
-    // RDKit が生成する SVG（入力値は埋め込まれない）
-    structure.innerHTML = mol.get_svg(420, 320);
-    canonical.textContent = mol.get_smiles();
+    canonical.textContent = `正規 SMILES: ${mol.get_smiles()}`;
     showProps(computeProperties(mol));
     showQed(mol);
   } finally {
@@ -142,15 +142,27 @@ function update() {
 let timer: number | undefined;
 input.addEventListener("input", () => {
   clearTimeout(timer);
-  timer = window.setTimeout(update, 150);
+  timer = window.setTimeout(() => {
+    editor?.set(input.value);
+    update();
+  }, 250);
 });
 
-loadRDKit()
-  .then((m) => {
+Promise.all([loadRDKit(), loadEditor()])
+  .then(([m]) => {
     rdkit = m;
     rdkit.prefer_coordgen(true);
+    editor = createEditor({
+      container: editorBox,
+      height: "380px",
+      onChange: (smiles) => {
+        input.value = smiles;
+        update();
+      },
+    });
     const fromHash = decodeURIComponent(location.hash.slice(1));
     input.value = fromHash || EXAMPLES[0][1];
+    editor.set(input.value);
     update();
   })
-  .catch((e) => clear(`RDKit を読み込めませんでした: ${e}`));
+  .catch((e) => clear(`読み込みに失敗しました: ${e instanceof Error ? e.message : e}`));

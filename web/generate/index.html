@@ -18,6 +18,12 @@
         <button id="run" type="button" disabled>列挙する</button>
       </div>
       <div id="examples" class="examples"></div>
+      <details class="draw-formula">
+        <summary>分子を描いて分子式を取る</summary>
+        <p class="muted small">描いた分子の分子式が上の欄に入ります。その異性体をすべて見られます。</p>
+        <div id="editor" class="editor-box"></div>
+        <p id="formula-from-editor" class="muted mono small"></p>
+      </details>
       <p id="status" class="muted" role="status">RDKit を読み込み中…</p>
       <p id="summary" role="status"></p>
       <div id="results" class="iso-grid"></div>

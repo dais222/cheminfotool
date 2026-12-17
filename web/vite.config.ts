@@ -15,8 +15,9 @@ const overrides: Record<string, { license: string }> = JSON.parse(
 type Component = { name: string; via: string; license: string; file: string; source: string };
 
 /**
- * WASM の中に入っていて npm のライセンス情報には出てこないコンポーネント（third-party/components.json）の
- * ライセンス全文を THIRD_PARTY_LICENSES.txt の末尾に足す。rollup-plugin-license が書き出した後に動く。
+ * npm のライセンス情報には出てこない、依存パッケージの中に入っているコンポーネント
+ * （third-party/components.json）のライセンス全文を THIRD_PARTY_LICENSES.txt の末尾に足す。
+ * rollup-plugin-license が書き出した後に動く。
  */
 function bundledComponentLicenses() {
   return {
@@ -44,16 +45,18 @@ function bundledComponentLicenses() {
         .join("\n\n");
       // 何度呼ばれても重複しないよう、前回追記した部分を切り落としてから書き直す
       const out = resolve(root, "dist", "THIRD_PARTY_LICENSES.txt");
-      const marker = `${"=".repeat(80)}\nComponents compiled into bundled WebAssembly binaries\n`;
+      const marker = `${"=".repeat(80)}\nComponents bundled inside dependencies (not listed by npm)\n`;
       const head = existsSync(out) ? readFileSync(out, "utf8").split(marker)[0].trimEnd() : "";
       writeFileSync(out, `${head}\n\n${marker}${"=".repeat(80)}\n\n${body}\n`);
     },
   };
 }
 
+const base = process.env.BASE_PATH ?? "/cheminfotool/";
+
 export default defineConfig({
   // GitHub Pages: https://<user>.github.io/cheminfotool/
-  base: process.env.BASE_PATH ?? "/cheminfotool/",
+  base,
   plugins: [bundledComponentLicenses()],
   build: {
     target: "es2022",

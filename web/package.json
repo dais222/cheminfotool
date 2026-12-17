@@ -11,7 +11,8 @@
     "license:check": "node scripts/license-check.mjs"
   },
   "dependencies": {
-    "@rdkit/rdkit": "^2026.9.3"
+    "@rdkit/rdkit": "^2026.9.3",
+    "openchemlib": "^9.26.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

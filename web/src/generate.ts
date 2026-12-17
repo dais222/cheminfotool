@@ -1,6 +1,7 @@
 import { mountLayout } from "./lib/layout";
 import { loadRDKit, withMol, type RDKit } from "./lib/rdkit";
-import { parseFormula, enumerateIsomers, DEFAULT_LIMITS } from "./lib/isomers";
+import { parseFormula, enumerateIsomers, molecularFormula, DEFAULT_LIMITS } from "./lib/isomers";
+import { loadEditor, createEditor } from "./lib/editor";
 
 mountLayout();
 
@@ -18,6 +19,10 @@ const summary = document.getElementById("summary")!;
 const results = document.getElementById("results")!;
 const moreButton = document.getElementById("more") as HTMLButtonElement;
 const examples = document.getElementById("examples")!;
+const editorDetails = document.querySelector(".draw-formula") as HTMLDetailsElement;
+const editorBox = document.getElementById("editor")!;
+const formulaFromEditor = document.getElementById("formula-from-editor")!;
+let editorReady = false;
 
 let rdkit: RDKit | null = null;
 let current: string[] = [];
@@ -129,6 +134,48 @@ input.addEventListener("keydown", (e) => {
 });
 moreButton.addEventListener("click", showMore);
 
+/** 「分子を描いて分子式を取る」を開いたときに、はじめてエディタを読み込む */
+editorDetails.addEventListener("toggle", openEditor);
+
+function openEditor() {
+  // RDKit がまだなら、読み込みが終わったときにもう一度ここへ来る
+  if (!editorDetails.open || editorReady || !rdkit) return;
+  editorReady = true;
+  formulaFromEditor.textContent = "エディタを読み込み中…";
+  loadEditor()
+    .then(() => {
+      formulaFromEditor.textContent = "";
+      createEditor({
+        container: editorBox,
+        onChange: (smiles) => {
+          if (!rdkit || !smiles.trim()) return;
+          const mol = rdkit.get_mol(smiles);
+          if (!mol) return;
+          try {
+            const info = molecularFormula(mol.get_json());
+            if (info.charge !== 0) {
+              formulaFromEditor.textContent = `分子式: ${info.formula} — 電荷のある分子は列挙できません。`;
+              return;
+            }
+            if (info.fragments > 1) {
+              formulaFromEditor.textContent = `分子式: ${info.formula} — 分子が ${info.fragments} つに分かれています。1 つだけ描いてください。`;
+              return;
+            }
+            formulaFromEditor.textContent = `分子式: ${info.formula}`;
+            input.value = info.formula;
+            run();
+          } finally {
+            mol.delete();
+          }
+        },
+      });
+    })
+    .catch((e) => {
+      editorReady = false;
+      formulaFromEditor.textContent = `エディタを読み込めませんでした: ${e instanceof Error ? e.message : e}`;
+    });
+}
+
 loadRDKit()
   .then((m) => {
     rdkit = m;
@@ -138,6 +185,7 @@ loadRDKit()
     const fromHash = decodeURIComponent(location.hash.slice(1));
     input.value = fromHash || EXAMPLES[1];
     run();
+    openEditor();
   })
   .catch((e) => {
     status.className = "ng";

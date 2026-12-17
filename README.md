@@ -6,12 +6,14 @@ from GitHub Pages.
 
 **[日本語版 README](README.ja.md)** — note that the site's interface is in Japanese.
 
-- **Draw** — type a SMILES string and get the structure, LogP, molecular weight,
-  Lipinski's rule of five and QED (drug-likeness), updated as you type.
-- **Generate** — type a molecular formula and get every constitutional isomer that fits it.
-- **Compare** — get the Tanimoto similarity between two molecules, across five fingerprints.
+- **Draw** — draw a molecule or type a SMILES string, and get LogP, molecular weight,
+  Lipinski's rule of five and QED (drug-likeness), updated as you draw.
+- **Generate** — type a molecular formula (or draw a molecule to get one) and see every
+  constitutional isomer that fits it.
+- **Compare** — draw two molecules and get their Tanimoto similarity, across five fingerprints.
 
-All chemistry is done by [RDKit.js](https://github.com/rdkit/rdkit-js) (WebAssembly),
+All chemistry is done by [RDKit.js](https://github.com/rdkit/rdkit-js) (WebAssembly); the
+structure editor is [OpenChemLib](https://github.com/cheminfo/openchemlib-js). Both are
 bundled with the site rather than loaded from a CDN.
 
 > Values shown are estimates for exploration. Do not use them for medical or safety decisions.
@@ -22,8 +24,8 @@ bundled with the site rather than loaded from a CDN.
 cheminfotool/
 ├── web/                 # Vite + TypeScript app (only its build output is published)
 │   ├── src/
-│   │   └── lib/         # Shared code: RDKit.js loading, descriptors, QED, isomers, similarity
-│   └── third-party/     # License texts for code compiled into the bundled WebAssembly
+│   │   └── lib/         # Shared code: RDKit.js and editor loading, descriptors, QED, isomers
+│   └── third-party/     # License texts for third-party code bundled inside dependencies
 ├── scripts/             # Python precomputation (not used by the site at the moment)
 ├── pyproject.toml       # Dev environment: uv installs Python packages and Node.js
 ├── env.sh               # Activates the dev environment
@@ -47,8 +49,8 @@ npm run dev     # local dev server
 
 ## Design rules for GitHub Pages
 
-- **No external CDNs.** The RDKit.js WebAssembly, fonts and icons are all bundled, so the
-  site keeps working regardless of what happens to third-party hosts.
+- **No external CDNs.** The RDKit.js WebAssembly, the structure editor, fonts and icons are
+  all bundled, so the site keeps working regardless of what happens to third-party hosts.
 - **No server-side work.** Anything too heavy for the browser is precomputed in `scripts/`
   and shipped as JSON.
 - **Base path.** Pages serves the site from `https://<user>.github.io/cheminfotool/`, so
@@ -63,10 +65,14 @@ npm run dev     # local dev server
 ## Licensing
 
 Dependency licenses are checked automatically, at build time and in CI, against an allowlist.
-Code compiled into the bundled WebAssembly (Boost, InChI, Coordgen, Avalon, zlib, a font)
-does not show up in npm metadata, so those license texts are kept in `web/third-party/` and
-appended to `THIRD_PARTY_LICENSES.txt` during the build. The site serves that file at
-`/licenses/`.
+
+npm metadata only covers the package itself, not third-party code compiled into it — Boost,
+InChI, Coordgen, Avalon, zlib and a font inside the RDKit WebAssembly, and Actelion's Java
+code inside OpenChemLib. Those license texts are kept in `web/third-party/`, appended to
+`THIRD_PARTY_LICENSES.txt` during the build, and served at `/licenses/`. The license check
+fails when one of those packages changes version, so the contents get re-reviewed.
+
+See [LICENSING.md](LICENSING.md) (Japanese) for the policy and the review procedure.
 
 - Code: MIT ([LICENSE](LICENSE))
 - Data: per-source licenses ([DATA_LICENSES.md](DATA_LICENSES.md))

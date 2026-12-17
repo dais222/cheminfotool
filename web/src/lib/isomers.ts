@@ -258,3 +258,74 @@ export function enumerateIsomers(
     candidates,
   };
 }
+
+export type MoleculeFormula = {
+  /** Hill 順（C, H, 残りをアルファベット順）の分子式。電荷があれば末尾に付く */
+  formula: string;
+  /** 電荷の合計 */
+  charge: number;
+  /** つながっていない分子の数。塩などでは 2 以上になる */
+  fragments: number;
+};
+
+/** 分子（RDKit の JSON 表現）から分子式を作る。RDKit の CalcMolFormula と同じ書き方。 */
+export function molecularFormula(json: string): MoleculeFormula {
+  const graph = (JSON.parse(json) as {
+    molecules: {
+      atoms: { chg?: number; impHs?: number; z?: number }[];
+      bonds?: { atoms: number[] }[];
+    }[];
+  }).molecules[0];
+  const atoms = graph.atoms;
+  const counts = new Map<string, number>();
+  let charge = 0;
+  const add = (element: string, n: number) => {
+    if (n > 0) counts.set(element, (counts.get(element) ?? 0) + n);
+  };
+  for (const atom of atoms) {
+    // z は原子番号。省略されている場合は炭素。
+    add(ELEMENTS[atom.z ?? 6] ?? `元素${atom.z}`, 1);
+    add("H", atom.impHs ?? 0);
+    charge += atom.chg ?? 0;
+  }
+  const order = [...counts.keys()].sort((a, b) => {
+    if (a === b) return 0;
+    if (a === "C") return -1;
+    if (b === "C") return 1;
+    if (a === "H") return -1;
+    if (b === "H") return 1;
+    return a < b ? -1 : 1;
+  });
+  const n = Math.abs(charge);
+  const sign = charge === 0 ? "" : `${charge > 0 ? "+" : "-"}${n > 1 ? n : ""}`;
+  return {
+    formula: order.map((e) => `${e}${counts.get(e)! > 1 ? counts.get(e) : ""}`).join("") + sign,
+    charge,
+    fragments: countFragments(atoms.length, graph.bonds ?? []),
+  };
+}
+
+/** つながっていない分子がいくつあるかを数える */
+function countFragments(atomCount: number, bonds: { atoms: number[] }[]): number {
+  const parent = Array.from({ length: atomCount }, (_, i) => i);
+  const find = (x: number): number => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+  for (const bond of bonds) {
+    const [a, b] = bond.atoms;
+    const ra = find(a);
+    const rb = find(b);
+    if (ra !== rb) parent[ra] = rb;
+  }
+  let n = 0;
+  for (let i = 0; i < atomCount; i += 1) if (find(i) === i) n += 1;
+  return n;
+}
+
+/** 原子番号から元素記号へ */
+const ELEMENTS: Record<number, string> = Object.fromEntries(
+  ("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se " +
+    "Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb " +
+    "Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm " +
+    "Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og")
+    .split(" ")
+    .map((symbol, index) => [index + 1, symbol]),
+);

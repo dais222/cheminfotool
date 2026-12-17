@@ -4,11 +4,12 @@
 
 ブラウザだけで動くケモインフォマティクスの遊び場。サーバー不要で、GitHub Pages で公開する。
 
-- **Draw**：SMILES を入力すると構造を描画し、LogP・分子量・Lipinski 則・QED（薬らしさ）をリアルタイムに表示
-- **Generate**：分子式を入力すると、その式にあてはまる構造異性体をすべて列挙
-- **Compare**：2 つの分子の Tanimoto 係数（似ている度合い）を 5 種類のフィンガープリントで計算
+- **Draw**：分子を描くか SMILES を入力すると、LogP・分子量・Lipinski 則・QED（薬らしさ）をリアルタイムに表示
+- **Generate**：分子式を入力すると、その式にあてはまる構造異性体をすべて列挙（分子を描いて分子式を取ることもできる）
+- **Compare**：2 つの分子を描くと、Tanimoto 係数（似ている度合い）を 5 種類のフィンガープリントで計算
 
 計算はすべてブラウザ内の [RDKit.js](https://github.com/rdkit/rdkit-js)（WebAssembly）で行う。
+分子エディタは [OpenChemLib](https://github.com/cheminfo/openchemlib-js)。
 
 > 表示される物性値や予測値は参考値です。医療・安全性の判断には使えません。
 
@@ -18,8 +19,8 @@
 cheminfotool/
 ├── web/                 # Vite + TypeScript のアプリ本体（GitHub Pages に出すのはここのビルド結果だけ）
 │   ├── src/
-│   │   └── lib/         # RDKit.js の読み込みなど共通の処理
-│   └── third-party/     # WASM に含まれるライブラリのライセンス全文
+│   │   └── lib/         # RDKit.js とエディタの読み込みなど共通の処理
+│   └── third-party/     # 依存パッケージの中に入っている第三者コードのライセンス全文
 ├── scripts/             # Python：分子生成などの事前計算（現在サイトからは未使用）
 ├── pyproject.toml       # 開発環境（uv で Python パッケージと Node.js を入れる）
 ├── env.sh               # 開発環境を有効にするスクリプト
@@ -43,7 +44,7 @@ npm run dev     # 開発サーバー
 
 ## GitHub Pages 前提の設計ルール
 
-- **外部 CDN を読み込まない**：RDKit.js の WASM、フォント、アイコンはすべてビルドに同梱する。
+- **外部 CDN を読み込まない**：RDKit.js の WASM、分子エディタ、フォント、アイコンはすべてビルドに同梱する。
   サイト単体で動き、外部サービスの停止やライセンス変更の影響を受けない。
 - **サーバー処理なし**：ブラウザに重すぎる計算は `scripts/` で事前に行い、結果を JSON で置く。
 - **ベースパス**：Pages の URL は `https://<user>.github.io/cheminfotool/` になるので、Vite の `base` を `/cheminfotool/` にする。

@@ -1,8 +1,9 @@
 {
-  "_comment": "npm のライセンス情報には出てこない、WASM の中に入っている第三者コンポーネント。ビルド時に THIRD_PARTY_LICENSES.txt の末尾に足す。npm パッケージを更新したら WASM の中身を確認し直すこと（LICENSING.md 参照）。",
+  "_comment": "npm のライセンス情報には出てこない、依存パッケージの中に入っている第三者コンポーネント。ビルド時に THIRD_PARTY_LICENSES.txt の末尾に足す。npm パッケージを更新したら中身を確認し直すこと（LICENSING.md 参照）。",
   "checked": {
     "@rdkit/rdkit": "2026.9.3",
-    "date": "2026-12-17"
+    "date": "2026-12-17",
+    "openchemlib": "9.26.0"
   },
   "components": [
     {
@@ -60,6 +61,13 @@
       "license": "BSD-3-Clause",
       "file": "rdkit/QED-Novartis.txt",
       "source": "https://github.com/rdkit/rdkit/blob/master/rdkit/Chem/QED.py"
+    },
+    {
+      "name": "OpenChemLib (Actelion)",
+      "via": "openchemlib (Java からの移植元)",
+      "license": "BSD-3-Clause",
+      "file": "openchemlib/Actelion-OpenChemLib.txt",
+      "source": "https://github.com/Actelion/openchemlib/blob/master/LICENSE"
     }
   ]
 }

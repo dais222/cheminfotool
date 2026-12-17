@@ -26,9 +26,9 @@ MIT / BSD-2-Clause / BSD-3-Clause / Apache-2.0 / ISC / 0BSD / CC0-1.0 / Unlicens
 | RDKit.js (`@rdkit/rdkit`) | 物性計算・構造描画（WASM） | BSD-3-Clause | 著作権表示とライセンス文の同梱 |
 | RDKit / umap-learn / scikit-learn（Python） | `scripts/` での事前計算のみ | BSD-3-Clause | 配布物には含めない |
 
-### WASM の中に入っているもの
+### 依存パッケージの中に入っているもの
 
-npm のライセンス情報には WASM の中身が出てこないので、別に管理する。
+npm のライセンス情報には、パッケージの中に取り込まれている第三者のコードが出てこないので、別に管理する。
 一覧と全文は `web/third-party/`（`components.json` とライセンス文）にあり、ビルド時に `THIRD_PARTY_LICENSES.txt` の末尾に追記される。
 
 | コンポーネント | 入っている場所 | ライセンス |
@@ -41,29 +41,27 @@ npm のライセンス情報には WASM の中身が出てこないので、別�
 | zlib | 同上 | Zlib |
 | Telex フォント（構造描画用に埋め込み） | 同上 | OFL-1.1（フォントに限り許可） |
 | QED の SMARTS とパラメータ | `web/src/lib/qed.ts`（RDKit から移植） | BSD-3-Clause（Novartis） |
+| OpenChemLib（Actelion） | `openchemlib`（Java からの移植元） | BSD-3-Clause |
 
-`@rdkit/rdkit` のバージョンを上げたら、`npm run license:check` が止まる。次の手順で確認し直してから
-`components.json` の `checked` を更新する。
+`components.json` の `checked` に書いたパッケージのバージョンを上げたら、`npm run license:check` が
+止まる。次の手順で確認し直してから `checked` を更新する。
 
-1. `strings node_modules/@rdkit/rdkit/dist/RDKit_minimal.wasm` で、ライブラリ名・`Copyright`・`License`・
-   `InChI version` などを検索し、増えたコンポーネントや変わったバージョンがないか見る。
-2. 増えたものは元のリポジトリの LICENSE を `web/third-party/` に置き、`components.json` に追記する。
-3. allowlist 外（LGPL・MPL・独自ライセンスなど）が入っていたら使わない。
-
-### 使わないと決めたもの
-
-- **Ketcher / Indigo（分子エディタ）**：2026-12-17 に不採用と決めた。Indigo 1.48.0 の WASM に
-  **InChI 1.06（IUPAC/InChI-Trust Licence 1.0、LGPL 型）** が入っていて、配布するときにソースの提供か
-  書面での申し出が必要になるため。描画ありのビルドには cairo も入る。
-  Draw ページは SMILES 入力と RDKit.js による描画で作る。
+1. WASM なら `strings node_modules/@rdkit/rdkit/dist/RDKit_minimal.wasm` で、ライブラリ名・`Copyright`・
+   `License`・`InChI version` などを検索し、増えたコンポーネントや変わったバージョンがないか見る。
+2. **JavaScript でも同じことをする。** ただし GWT や emscripten が吐いたファイルでは、文字列が
+   数値の配列（メモリ初期化データ）になっていて `grep` に出てこない。`[12,34,...]` のような長い
+   数値の並びをバイト列に戻してから探すこと。これをしないと、中に入っているライブラリを見落とす。
+3. 増えたものは元のリポジトリの LICENSE を `web/third-party/` に置き、`components.json` に追記する。
+4. allowlist 外（LGPL・MPL・独自ライセンスなど）が入っていたら使わない。
 
 ### 自動チェック（web/ の雛形作成時に導入）
 
 1. **ビルド時**：`rollup-plugin-license` で、バンドルに入った全依存のライセンス文を
    `dist/THIRD_PARTY_LICENSES.txt` に自動出力する。allowlist 外のライセンスが含まれたらビルドを失敗させる。
 2. **CI**：GitHub Actions で `npm run license:check`（`license-checker-rseidelsohn` を使う）を実行し、
-   allowlist 外の依存があれば PR を落とす。WASM の中身を確認したときと `@rdkit/rdkit` のバージョンが違う場合も落とす。
-   ビルド後に、WASM の中身のライセンス全文が `THIRD_PARTY_LICENSES.txt` に入っているかも確かめる。
+   allowlist 外の依存があれば PR を落とす。`third-party/components.json` の `checked` に書いたバージョンと
+   インストール済みのバージョンが違う場合も落とす（中身を確認し直す必要があるため）。
+   ビルド後に、同梱コンポーネントのライセンス全文が `THIRD_PARTY_LICENSES.txt` に入っているかも確かめる。
 3. **アプリ内表示**：サイトのフッターに「ライセンス」ページを置き、上の出力をそのまま表示する。
 
 ## 3. データ
@@ -105,7 +103,7 @@ npm のライセンス情報には WASM の中身が出てこないので、別�
 
 - [ ] `npm run build` が成功し、`THIRD_PARTY_LICENSES.txt` が出力されている
 - [ ] CI のライセンスチェックが通っている
-- [ ] WASM を含む依存を更新した場合、`web/third-party/components.json` を確認し直した
+- [ ] `components.json` の `checked` にある依存を更新した場合、中身を確認し直した（数値の配列も復元して探した）
 - [ ] `data/raw/` がコミットされていない（`git status` で確認）
 - [ ] 追加したデータがすべて DATA_LICENSES.md に記載されている
 - [ ] README に免責とデータの出典が書かれている
