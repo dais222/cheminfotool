@@ -10,6 +10,7 @@ export const ALLOWED = new Set([
   "Unlicense",
   "Python-2.0",
   "BlueOak-1.0.0",
+  "Zlib",
 ]);
 
 /** "(MIT OR Apache-2.0)" のような SPDX 式を判定する。OR はどれか 1 つ、AND はすべてが allowlist 内なら OK。 */

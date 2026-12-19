@@ -248,3 +248,20 @@ textarea:focus {
   border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
   padding: 0.2rem 0.75rem; cursor: pointer; font: inherit; font-size: 0.82rem;
 }
+
+/* ───── 3D / Mass ───── */
+.viewer-box { position: relative; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.viewer-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; }
+.viewer-controls button {
+  border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
+  padding: 0.25rem 0.85rem; cursor: pointer; font: inherit; font-size: 0.85rem;
+}
+.viewer-controls button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.viewer-controls button:disabled { color: var(--muted); cursor: default; }
+.viewer-controls label.inline { font-weight: 400; display: inline-flex; gap: 0.3rem; align-items: center; }
+.chart-box { width: 100%; }
+svg.mass-chart { width: 100%; height: auto; }
+svg.mass-chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.mass-chart .tick { fill: var(--muted); font-size: 11px; }
+svg.mass-chart .bar { fill: var(--accent); }
+#mode { margin-bottom: 0.5rem; }

@@ -70,6 +70,8 @@ export default defineConfig({
         compare: resolve(root, "compare/index.html"),
         convert: resolve(root, "convert/index.html"),
         descriptors: resolve(root, "descriptors/index.html"),
+        viewer3d: resolve(root, "3d/index.html"),
+        mass: resolve(root, "mass/index.html"),
         licenses: resolve(root, "licenses/index.html"),
       },
       plugins: [

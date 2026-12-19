@@ -132,6 +132,45 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "descriptors.example.drugs": "医薬品 4 種",
     "descriptors.example.alcohols": "アルコール",
 
+    // 3d
+    "viewer3d.subtitle":
+      "SMILES から 3D のコンフォーマー（立体配座）を生成して、ドラッグで回しながら見られます。",
+    "viewer3d.style": "表示",
+    "viewer3d.style.ballstick": "ボール＆スティック",
+    "viewer3d.style.stick": "スティック",
+    "viewer3d.style.sphere": "空間充填",
+    "viewer3d.style.line": "線",
+    "viewer3d.hydrogens": "水素を表示",
+    "viewer3d.next": "次のコンフォーマー",
+    "viewer3d.download": "MOL をダウンロード",
+    "viewer3d.prompt": "SMILES を入力してください。",
+    "viewer3d.working": "3D 構造を生成中…",
+    "viewer3d.fail": "3D 構造を生成できませんでした。",
+    "viewer3d.info":
+      "コンフォーマー {index} 個目（ねじれ角の組み合わせで {potential} 通りほど考えられます）。ドラッグで回転、スクロールで拡大縮小。",
+    "viewer3d.no_more": "これ以上新しいコンフォーマーはありません（{index} 個生成しました）。",
+    "viewer3d.example.cyclohexane": "シクロヘキサン",
+    "home.viewer3d.desc": "SMILES から 3D コンフォーマーを生成して、ぐりぐり回して見ます。",
+    "home.mass.desc": "分子式や SMILES から、質量・アダクトの m/z・同位体パターンを計算します。",
+
+    // mass
+    "mass.subtitle":
+      "分子式または SMILES から、質量・アダクトの m/z・同位体パターン（質量スペクトルの見え方）を計算します。",
+    "mass.input.label": "入力",
+    "mass.mode.formula": "分子式",
+    "mass.prompt": "分子式または SMILES を入力してください。",
+    "mass.invalid": "読み取れませんでした。",
+    "mass.formula": "分子式: {formula}",
+    "mass.masses": "質量",
+    "mass.monoisotopic": "モノアイソトピック質量",
+    "mass.average": "平均分子量",
+    "mass.adducts": "アダクトの m/z（モノアイソトピック）",
+    "mass.pattern": "同位体パターン",
+    "mass.pattern.note": "最も強いピークを 100% とした相対強度です。0.1% 未満は省略しています。",
+    "mass.example.glucose": "グルコース",
+    "mass.example.c60br2": "C60Br2",
+    "mass.example.caffeine": "カフェイン",
+
     // properties
     "prop.mw": "分子量",
     "prop.logp": "cLogP（Crippen）",
@@ -300,6 +339,45 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "descriptors.download": "Download CSV",
     "descriptors.example.drugs": "Four drugs",
     "descriptors.example.alcohols": "Alcohols",
+
+    // 3d
+    "viewer3d.subtitle":
+      "Generate 3D conformers from a SMILES string and rotate them by dragging.",
+    "viewer3d.style": "Style",
+    "viewer3d.style.ballstick": "Ball and stick",
+    "viewer3d.style.stick": "Stick",
+    "viewer3d.style.sphere": "Space-filling",
+    "viewer3d.style.line": "Line",
+    "viewer3d.hydrogens": "Show hydrogens",
+    "viewer3d.next": "Next conformer",
+    "viewer3d.download": "Download MOL",
+    "viewer3d.prompt": "Enter a SMILES string.",
+    "viewer3d.working": "Generating 3D structure…",
+    "viewer3d.fail": "Could not generate a 3D structure.",
+    "viewer3d.info":
+      "Conformer {index} (about {potential} torsion combinations are possible). Drag to rotate, scroll to zoom.",
+    "viewer3d.no_more": "No further new conformers ({index} generated).",
+    "viewer3d.example.cyclohexane": "Cyclohexane",
+    "home.viewer3d.desc": "Generate 3D conformers from SMILES and spin them around.",
+    "home.mass.desc": "Compute mass, adduct m/z and isotope patterns from a formula or SMILES.",
+
+    // mass
+    "mass.subtitle":
+      "Compute mass, adduct m/z and the isotope pattern (how it looks in a mass spectrum) from a molecular formula or SMILES.",
+    "mass.input.label": "Input",
+    "mass.mode.formula": "Formula",
+    "mass.prompt": "Enter a molecular formula or SMILES.",
+    "mass.invalid": "Could not parse the input.",
+    "mass.formula": "Formula: {formula}",
+    "mass.masses": "Mass",
+    "mass.monoisotopic": "Monoisotopic mass",
+    "mass.average": "Average mass",
+    "mass.adducts": "Adduct m/z (monoisotopic)",
+    "mass.pattern": "Isotope pattern",
+    "mass.pattern.note": "Relative intensity, with the strongest peak as 100%. Peaks below 0.1% are omitted.",
+    "mass.example.glucose": "Glucose",
+    "mass.example.c60br2": "C60Br2",
+    "mass.example.caffeine": "Caffeine",
 
     // properties
     "prop.mw": "Mol. weight",

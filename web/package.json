@@ -12,6 +12,9 @@
   },
   "dependencies": {
     "@rdkit/rdkit": "^2026.9.3",
+    "3dmol": "^3.0.0",
+    "isotopic-distribution": "^3.8.4",
+    "mf-parser": "^3.9.4",
     "openchemlib": "^9.26.0"
   },
   "devDependencies": {

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mass · cheminfotool</title>
+  </head>
+  <body>
+    <main>
+      <h1>Mass</h1>
+      <p class="muted" data-i18n="mass.subtitle">分子式または SMILES から、質量・アダクトの m/z・同位体パターン（質量スペクトルの見え方）を計算します。</p>
+      <section class="card">
+        <label for="input" data-i18n="mass.input.label">入力</label>
+        <select id="mode">
+          <option value="formula" data-i18n="mass.mode.formula">分子式</option>
+          <option value="smiles">SMILES</option>
+        </select>
+        <input id="input" type="text" spellcheck="false" autocomplete="off" />
+        <div id="examples" class="examples"></div>
+        <p id="status" class="muted" role="status"></p>
+      </section>
+      <div id="results" hidden>
+        <div class="draw-layout" style="margin-top: 1rem">
+          <section class="card">
+            <h2 data-i18n="mass.masses">質量</h2>
+            <table class="props" id="masses"></table>
+            <h2 data-i18n="mass.adducts">アダクトの m/z（モノアイソトピック）</h2>
+            <table class="props" id="adducts"></table>
+          </section>
+          <section class="card">
+            <h2 data-i18n="mass.pattern">同位体パターン</h2>
+            <div id="chart" class="chart-box"></div>
+            <p class="muted small" data-i18n="mass.pattern.note">最も強いピークを 100% とした相対強度です。</p>
+            <table class="props" id="peaks"></table>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/mass.ts"></script>
+  </body>
+</html>

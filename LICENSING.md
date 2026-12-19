@@ -10,7 +10,7 @@ This repository manages **code, data and third-party software** separately. When
 
 ### Allowed licenses
 
-MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC, 0BSD, CC0-1.0, Unlicense, Python-2.0, BlueOak-1.0.0
+MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC, 0BSD, CC0-1.0, Unlicense, Python-2.0, BlueOak-1.0.0, Zlib
 
 ### Disallowed licenses
 
@@ -23,6 +23,9 @@ MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC, 0BSD, CC0-1.0, Unlicense, Pyth
 | Library | Purpose | License | Obligation |
 |---|---|---|---|
 | RDKit.js (`@rdkit/rdkit`) | Property calculation and depiction (WASM) | BSD-3-Clause | Include copyright notice and license text |
+| 3Dmol.js | 3D viewer | BSD-3-Clause | Include copyright notice and license text |
+| mf-parser / isotopic-distribution | Mass and isotope pattern calculation | MIT | Include copyright notice and license text |
+| pako (via 3Dmol.js) | Decompression | MIT AND Zlib | Include license text |
 | RDKit / umap-learn / scikit-learn (Python) | Precomputation in `scripts/` only | BSD-3-Clause | Not distributed |
 
 ### Code bundled inside dependencies
@@ -40,6 +43,8 @@ npm license metadata does not list third-party code compiled into a package, so 
 | Telex font (embedded for structure drawing) | same | OFL-1.1 (allowed for fonts only) |
 | QED SMARTS and parameters | `web/src/lib/qed.ts` (ported from RDKit) | BSD-3-Clause (Novartis) |
 | OpenChemLib (Actelion) | `openchemlib` (ported from Java) | BSD-3-Clause |
+| GLmol | `3dmol` (bundled code) | MIT (dual-licensed MIT or LGPL-3.0; we use it under MIT) |
+| EDTSurf (ProteinSurface.js) | `3dmol` (bundled code; molecular-surface code, not used by this site) | Custom permissive notice (keep copyright and reference text) |
 
 When a package listed under `checked` in `components.json` changes version, `npm run license:check` fails. Re-review it as follows, then update `checked`.
 

@@ -1,0 +1,189 @@
+import { mountLayout } from "./lib/layout";
+import { t, onLocaleChange } from "./lib/i18n";
+// OpenChemLib's conformer generator needs its static resources (force-field and torsion tables).
+// The file ships with the package, so it is bundled instead of fetched from a CDN.
+import resourcesUrl from "../node_modules/openchemlib/dist/resources.json?url";
+
+mountLayout();
+
+const EXAMPLES: [string, string][] = [
+  ["draw.example.0", "CC(=O)Oc1ccccc1C(=O)O"],
+  ["draw.example.1", "Cn1cnc2c1c(=O)n(C)c(=O)n2C"],
+  ["draw.example.2", "CC(C)Cc1ccc(cc1)C(C)C(=O)O"],
+  ["draw.example.4", "c1ccccc1"],
+  ["viewer3d.example.cyclohexane", "C1CCCCC1"],
+];
+const SEED = 42;
+
+type OCL = typeof import("openchemlib");
+type ThreeDmol = typeof import("3dmol");
+type Viewer = ReturnType<ThreeDmol["createViewer"]>;
+
+const input = document.getElementById("smiles") as HTMLInputElement;
+const status = document.getElementById("status")!;
+const viewerCard = document.getElementById("viewer-card")!;
+const viewerBox = document.getElementById("viewer")!;
+const styleSelect = document.getElementById("style") as HTMLSelectElement;
+const hydrogens = document.getElementById("hydrogens") as HTMLInputElement;
+const nextBtn = document.getElementById("next") as HTMLButtonElement;
+const downloadBtn = document.getElementById("download") as HTMLButtonElement;
+const info = document.getElementById("conformer-info")!;
+const examplesDiv = document.getElementById("examples")!;
+
+let ocl: OCL | null = null;
+let dmol: ThreeDmol | null = null;
+let viewer: Viewer | null = null;
+let generator: InstanceType<OCL["ConformerGenerator"]> | null = null;
+let molfile = "";
+let index = 0;
+let potential = 0;
+let exhausted = false;
+
+function buildExamples() {
+  examplesDiv.replaceChildren();
+  for (const [key, smi] of EXAMPLES) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t(key);
+    b.addEventListener("click", () => {
+      input.value = smi;
+      generate();
+    });
+    examplesDiv.append(b);
+  }
+}
+
+function applyStyle() {
+  if (!viewer) return;
+  const sel = hydrogens.checked ? {} : { elem: "H", invert: true };
+  viewer.setStyle({}, {});
+  switch (styleSelect.value) {
+    case "stick":
+      viewer.setStyle(sel, { stick: { radius: 0.18, colorscheme: "Jmol" } });
+      break;
+    case "sphere":
+      viewer.setStyle(sel, { sphere: { colorscheme: "Jmol" } });
+      break;
+    case "line":
+      viewer.setStyle(sel, { line: { colorscheme: "Jmol" } });
+      break;
+    default:
+      viewer.setStyle(sel, {
+        stick: { radius: 0.14, colorscheme: "Jmol" },
+        sphere: { scale: 0.28, colorscheme: "Jmol" },
+      });
+  }
+  viewer.render();
+}
+
+function showConformer(mf: string) {
+  if (!dmol) return;
+  viewer ??= dmol.createViewer(viewerBox, { backgroundColor: "white" });
+  viewer.removeAllModels();
+  viewer.addModel(mf, "sdf");
+  applyStyle();
+  viewer.zoomTo();
+  viewer.render();
+  info.textContent = t("viewer3d.info", { index, potential });
+}
+
+function loadModules(): Promise<[OCL, ThreeDmol]> {
+  return Promise.all([import("openchemlib"), import("3dmol")]).then(async ([o, d]) => {
+    if (!ocl) {
+      await o.Resources.registerFromUrl(resourcesUrl);
+      ocl = o;
+    }
+    dmol = d;
+    return [ocl, dmol] as [OCL, ThreeDmol];
+  });
+}
+
+async function generate() {
+  const smiles = input.value.trim();
+  if (!smiles) {
+    status.textContent = t("viewer3d.prompt");
+    viewerCard.hidden = true;
+    return;
+  }
+  status.textContent = t("viewer3d.working");
+  viewerCard.hidden = false;
+  let modules: [OCL, ThreeDmol];
+  try {
+    modules = await loadModules();
+  } catch (e) {
+    status.textContent = t("draw.load_fail", { msg: e instanceof Error ? e.message : String(e) });
+    return;
+  }
+  // let the browser paint the "working" message before the (synchronous) generation starts
+  await new Promise((r) => setTimeout(r, 20));
+  const [{ Molecule, ConformerGenerator }] = modules;
+  let mol;
+  try {
+    mol = Molecule.fromSmiles(smiles);
+  } catch {
+    status.textContent = t("draw.invalid");
+    viewerCard.hidden = true;
+    return;
+  }
+  generator = new ConformerGenerator(SEED);
+  if (!generator.initializeConformers(mol)) {
+    status.textContent = t("viewer3d.fail");
+    viewerCard.hidden = true;
+    return;
+  }
+  potential = generator.getPotentialConformerCount();
+  index = 0;
+  exhausted = false;
+  if (!next()) {
+    status.textContent = t("viewer3d.fail");
+    viewerCard.hidden = true;
+    return;
+  }
+  status.textContent = "";
+}
+
+/** Generate the next conformer and show it. Returns false when none is left. */
+function next(): boolean {
+  if (!generator) return false;
+  const conf = generator.getNextConformerAsMolecule();
+  if (!conf) {
+    exhausted = true;
+    nextBtn.disabled = true;
+    return false;
+  }
+  index += 1;
+  molfile = conf.toMolfile();
+  nextBtn.disabled = false;
+  showConformer(molfile);
+  return true;
+}
+
+nextBtn.addEventListener("click", () => {
+  if (!next() && exhausted) info.textContent = t("viewer3d.no_more", { index });
+});
+downloadBtn.addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([molfile], { type: "chemical/x-mdl-molfile" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "conformer.mol";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+styleSelect.addEventListener("change", applyStyle);
+hydrogens.addEventListener("change", applyStyle);
+window.addEventListener("resize", () => viewer?.resize());
+
+let timer: number | undefined;
+input.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = window.setTimeout(generate, 500);
+});
+onLocaleChange(() => {
+  buildExamples();
+  if (!viewerCard.hidden && viewer) info.textContent = t("viewer3d.info", { index, potential });
+});
+
+buildExamples();
+const fromHash = decodeURIComponent(location.hash.slice(1));
+input.value = fromHash || EXAMPLES[0][1];
+generate();

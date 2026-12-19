@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D · cheminfotool</title>
+  </head>
+  <body>
+    <main>
+      <h1>3D</h1>
+      <p class="muted" data-i18n="viewer3d.subtitle">SMILES から 3D のコンフォーマー（立体配座）を生成して、ドラッグで回しながら見られます。</p>
+      <section class="card">
+        <label for="smiles">SMILES</label>
+        <input id="smiles" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="draw.smiles.placeholder" placeholder="例: CC(=O)Oc1ccccc1C(=O)O" />
+        <div id="examples" class="examples"></div>
+        <p id="status" class="muted" role="status"></p>
+      </section>
+      <section class="card" id="viewer-card" style="margin-top: 1rem" hidden>
+        <div id="viewer" class="viewer-box"></div>
+        <div class="viewer-controls">
+          <label for="style" data-i18n="viewer3d.style">表示</label>
+          <select id="style">
+            <option value="ballstick" data-i18n="viewer3d.style.ballstick">ボール＆スティック</option>
+            <option value="stick" data-i18n="viewer3d.style.stick">スティック</option>
+            <option value="sphere" data-i18n="viewer3d.style.sphere">空間充填</option>
+            <option value="line" data-i18n="viewer3d.style.line">線</option>
+          </select>
+          <label class="inline"><input id="hydrogens" type="checkbox" checked /> <span data-i18n="viewer3d.hydrogens">水素を表示</span></label>
+          <button id="next" type="button" data-i18n="viewer3d.next">次のコンフォーマー</button>
+          <button id="download" type="button" data-i18n="viewer3d.download">MOL をダウンロード</button>
+        </div>
+        <p id="conformer-info" class="muted small"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/viewer3d.ts"></script>
+  </body>
+</html>

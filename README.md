@@ -14,6 +14,8 @@ A cheminformatics playground that runs entirely in the browser. There is no back
 - **Compare**: draw two molecules and get their Tanimoto similarity across five fingerprints.
 - **Convert**: turn a SMILES string or MOL block into canonical SMILES, CXSMILES, InChI, InChIKey, molecular formula and MOL (V2000/V3000), with one-click copy.
 - **Descriptors**: paste many SMILES (one per line) and compute the full set of RDKit descriptors in bulk, then copy or download them as CSV.
+- **3D**: generate 3D conformers from a SMILES string (OpenChemLib) and rotate them in an interactive viewer (3Dmol.js). Download any conformer as a MOL file.
+- **Mass**: from a molecular formula or SMILES, get monoisotopic and average mass, adduct m/z values and the isotope pattern.
 
 The interface is available in English and Japanese.
 
@@ -23,6 +25,8 @@ The interface is available in English and Japanese.
 
 - [RDKit.js](https://github.com/rdkit/rdkit-js) (WebAssembly) for all chemistry
 - [OpenChemLib](https://github.com/cheminfo/openchemlib-js) for the structure editor
+- [3Dmol.js](https://github.com/3dmol/3Dmol.js) for the 3D viewer
+- [mf-parser](https://github.com/cheminfo/mf-parser) and [isotopic-distribution](https://github.com/cheminfo/isotopic-distribution) for masses and isotope patterns
 - [Vite](https://vite.dev/) and TypeScript for the app
 
 Everything is bundled with the site; nothing is loaded from a CDN.
