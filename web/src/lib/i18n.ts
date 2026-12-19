@@ -153,11 +153,11 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "viewer3d.editor_aria": "構造エディタ",
     "mass.editor.summary": "分子を描いて入力する",
     "home.viewer3d.desc": "分子を描くか SMILES を入力して、3D コンフォーマーをぐりぐり回して見ます。",
-    "home.mass.desc": "分子式・SMILES・描いた構造から、質量・アダクトの m/z・同位体パターンを計算します。",
+    "home.mass.desc": "分子式・SMILES・描いた構造から、質量・付加イオンの m/z・同位体パターンを計算します。",
 
     // mass
     "mass.subtitle":
-      "分子式、SMILES、または描いた構造から、質量・アダクトの m/z・同位体パターン（質量スペクトルの見え方）を計算します。",
+      "分子式、SMILES、または描いた構造から、質量・付加イオンの m/z・同位体パターン（質量スペクトルの見え方）を計算します。",
     "mass.input.label": "入力",
     "mass.mode.formula": "分子式",
     "mass.prompt": "分子式または SMILES を入力してください。",
@@ -166,7 +166,7 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "mass.masses": "質量",
     "mass.monoisotopic": "モノアイソトピック質量",
     "mass.average": "平均分子量",
-    "mass.adducts": "アダクトの m/z（モノアイソトピック）",
+    "mass.adducts": "付加イオンの m/z（モノアイソトピック）",
     "mass.pattern": "同位体パターン",
     "mass.pattern.note": "最も強いピークを 100% とした相対強度です。0.1% 未満は省略しています。",
     "mass.example.glucose": "グルコース",
