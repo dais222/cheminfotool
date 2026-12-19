@@ -1,43 +1,39 @@
 # cheminfotool
 
-**https://dais222.github.io/cheminfotool/**
+[![Deploy](https://github.com/dais222/cheminfotool/actions/workflows/pages.yml/badge.svg)](https://github.com/dais222/cheminfotool/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A cheminformatics playground that runs entirely in the browser. No server, no backend:
-every calculation happens on your own machine, and the site is served as static files
-from GitHub Pages.
+A cheminformatics playground that runs entirely in the browser. There is no backend: every calculation happens on your machine, and the site is served as static files from GitHub Pages.
 
-**[日本語版 README](README.ja.md)** — note that the site's interface is in Japanese.
+**Live demo: <https://dais222.github.io/cheminfotool/>**
 
-- **Draw** — draw a molecule or type a SMILES string, and get LogP, molecular weight,
-  Lipinski's rule of five and QED (drug-likeness), updated as you draw.
-- **Generate** — type a molecular formula (or draw a molecule to get one) and see every
-  constitutional isomer that fits it.
-- **Compare** — draw two molecules and get their Tanimoto similarity, across five fingerprints.
+## Features
 
-All chemistry is done by [RDKit.js](https://github.com/rdkit/rdkit-js) (WebAssembly); the
-structure editor is [OpenChemLib](https://github.com/cheminfo/openchemlib-js). Both are
-bundled with the site rather than loaded from a CDN.
+- **Draw**: draw a molecule or enter a SMILES string to get LogP, molecular weight, Lipinski's rule of five and QED (drug-likeness), updated as you draw.
+- **Generate**: enter a molecular formula (or draw a molecule to derive one) and list every constitutional isomer that fits it.
+- **Compare**: draw two molecules and get their Tanimoto similarity across five fingerprints.
+
+The interface is available in English and Japanese.
 
 > Values shown are estimates for exploration. Do not use them for medical or safety decisions.
 
-## Layout
+## Built with
 
-```
-cheminfotool/
-├── web/                 # Vite + TypeScript app (only its build output is published)
-│   ├── src/
-│   │   └── lib/         # Shared code: RDKit.js and editor loading, descriptors, QED, isomers
-│   └── third-party/     # License texts for third-party code bundled inside dependencies
-├── scripts/             # Python precomputation (not used by the site at the moment)
-├── pyproject.toml       # Dev environment: uv installs Python packages and Node.js
-├── env.sh               # Activates the dev environment
-├── LICENSING.md         # Licensing policy (Japanese)
-└── DATA_LICENSES.md     # Sources and licenses of any bundled data (Japanese)
-```
+- [RDKit.js](https://github.com/rdkit/rdkit-js) (WebAssembly) for all chemistry
+- [OpenChemLib](https://github.com/cheminfo/openchemlib-js) for the structure editor
+- [Vite](https://vite.dev/) and TypeScript for the app
 
-## Setup
+Everything is bundled with the site; nothing is loaded from a CDN.
 
-uv, Python, Node.js and all caches stay inside this folder (`.tools/` and `.venv/`).
+## Getting started
+
+### Prerequisites
+
+- Python 3 with `pip` (used once to bootstrap [uv](https://docs.astral.sh/uv/))
+
+uv, Python, Node.js and all caches stay inside the project folder (`.tools/` and `.venv/`).
+
+### Installation
 
 ```sh
 # once: install uv into the project
@@ -45,36 +41,51 @@ python3 -m pip install --target .tools/uv uv
 
 source env.sh   # each session: activate the dev environment
 uv sync         # install Python packages and Node.js
-cd web && npm install
-npm run dev     # local dev server
+cd web
+npm install
 ```
 
-## Design rules for GitHub Pages
+### Usage
 
-- **No external CDNs.** The RDKit.js WebAssembly, the structure editor, fonts and icons are
-  all bundled, so the site keeps working regardless of what happens to third-party hosts.
+```sh
+npm run dev           # start the local dev server
+npm run build         # type-check and build to web/dist
+npm run preview       # serve the production build locally
+npm run license:check # verify dependency licenses against the allowlist
+```
+
+## Project structure
+
+```
+cheminfotool/
+├── web/                 # Vite + TypeScript app (only its build output is published)
+│   ├── src/lib/         # Shared code: RDKit.js and editor loading, descriptors, QED, isomers
+│   └── third-party/     # License texts for third-party code bundled inside dependencies
+├── scripts/             # Python precomputation (not used by the site at the moment)
+├── .github/workflows/   # GitHub Pages deployment
+├── pyproject.toml       # Dev environment: uv installs Python packages and Node.js
+├── env.sh               # Activates the dev environment
+├── LICENSING.md         # Licensing policy
+└── DATA_LICENSES.md     # Sources and licenses of bundled data
+```
+
+## Deployment
+
+GitHub Actions builds `web/` and publishes it to GitHub Pages on every push to `main`. Build output is never committed.
+
+The site is designed around the limits of GitHub Pages:
+
+- **No external CDNs.** The WebAssembly module, editor, fonts and icons are all bundled.
 - **No server-side work.** All computation runs in the browser.
-- **Base path.** Pages serves the site from `https://dais222.github.io/cheminfotool/`, so
-  Vite's `base` is `/cheminfotool/`.
-- **One HTML file per page.** Pages cannot rewrite URLs, so a single-page router would 404
-  on direct links; the app is a Vite multi-page build instead.
-- **No special headers.** Pages cannot set COOP/COEP, so builds that need SharedArrayBuffer
-  are off the table.
+- **Base path.** The site is served from `/cheminfotool/`, so Vite's `base` is set accordingly.
+- **One HTML file per page.** Pages cannot rewrite URLs, so the app is a Vite multi-page build rather than a single-page router.
+- **No special headers.** Pages cannot set COOP/COEP, so builds that need `SharedArrayBuffer` are not used.
 - **Size limits.** Under 100 MB per file and 1 GB per site.
-- **Deployment.** GitHub Actions builds `web/` and publishes it. Build output is never committed.
 
-## Licensing
+## License
 
-Dependency licenses are checked automatically, at build time and in CI, against an allowlist.
+The code is released under the [MIT License](LICENSE).
 
-npm metadata only covers the package itself, not third-party code compiled into it — Boost,
-InChI, Coordgen, Avalon, zlib and a font inside the RDKit WebAssembly, and Actelion's Java
-code inside OpenChemLib. Those license texts are kept in `web/third-party/`, appended to
-`THIRD_PARTY_LICENSES.txt` during the build, and served at `/licenses/`. The license check
-fails when one of those packages changes version, so the contents get re-reviewed.
+Dependency licenses are checked against an allowlist at build time and in CI. Licenses of third-party code compiled into dependencies (for example Boost, InChI and Coordgen inside the RDKit WebAssembly) are kept in `web/third-party/`, appended to `THIRD_PARTY_LICENSES.txt` during the build, and served at `/licenses/`.
 
-See [LICENSING.md](LICENSING.md) (Japanese) for the policy and the review procedure.
-
-- Code: MIT ([LICENSE](LICENSE))
-- Data: per-source licenses ([DATA_LICENSES.md](DATA_LICENSES.md))
-- Policy and pre-publication checklist: [LICENSING.md](LICENSING.md)
+See [LICENSING.md](LICENSING.md) for the policy and review procedure, and [DATA_LICENSES.md](DATA_LICENSES.md) for data sources.
