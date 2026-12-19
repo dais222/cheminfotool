@@ -8,12 +8,13 @@
   <body>
     <main>
       <h1>3D</h1>
-      <p class="muted" data-i18n="viewer3d.subtitle">SMILES から 3D のコンフォーマー（立体配座）を生成して、ドラッグで回しながら見られます。</p>
+      <p class="muted" data-i18n="viewer3d.subtitle">分子を描くか SMILES を入力すると、3D のコンフォーマー（立体配座）を生成して、ドラッグで回しながら見られます。</p>
       <section class="card">
         <label for="smiles">SMILES</label>
         <input id="smiles" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="draw.smiles.placeholder" placeholder="例: CC(=O)Oc1ccccc1C(=O)O" />
         <div id="examples" class="examples"></div>
         <p id="status" class="muted" role="status"></p>
+        <div id="editor" class="editor-box" data-i18n-al="viewer3d.editor_aria" aria-label="構造エディタ"></div>
       </section>
       <section class="card" id="viewer-card" style="margin-top: 1rem" hidden>
         <div id="viewer" class="viewer-box"></div>

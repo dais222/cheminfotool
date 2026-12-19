@@ -1,4 +1,5 @@
 import { mountLayout } from "./lib/layout";
+import { loadEditor, createEditor, type EditorHandle } from "./lib/editor";
 import { t, onLocaleChange } from "./lib/i18n";
 // OpenChemLib's conformer generator needs its static resources (force-field and torsion tables).
 // The file ships with the package, so it is bundled instead of fetched from a CDN.
@@ -29,6 +30,8 @@ const nextBtn = document.getElementById("next") as HTMLButtonElement;
 const downloadBtn = document.getElementById("download") as HTMLButtonElement;
 const info = document.getElementById("conformer-info")!;
 const examplesDiv = document.getElementById("examples")!;
+const editorBox = document.getElementById("editor")!;
+let editor: EditorHandle | null = null;
 
 let ocl: OCL | null = null;
 let dmol: ThreeDmol | null = null;
@@ -47,6 +50,7 @@ function buildExamples() {
     b.textContent = t(key);
     b.addEventListener("click", () => {
       input.value = smi;
+      editor?.set(smi);
       generate();
     });
     examplesDiv.append(b);
@@ -174,9 +178,13 @@ hydrogens.addEventListener("change", applyStyle);
 window.addEventListener("resize", () => viewer?.resize());
 
 let timer: number | undefined;
-input.addEventListener("input", () => {
+function scheduleGenerate() {
   clearTimeout(timer);
   timer = window.setTimeout(generate, 500);
+}
+input.addEventListener("input", () => {
+  editor?.set(input.value);
+  scheduleGenerate();
 });
 onLocaleChange(() => {
   buildExamples();
@@ -187,3 +195,21 @@ buildExamples();
 const fromHash = decodeURIComponent(location.hash.slice(1));
 input.value = fromHash || EXAMPLES[0][1];
 generate();
+
+loadEditor()
+  .then(() => {
+    editor = createEditor({
+      container: editorBox,
+      height: "300px",
+      onChange: (smiles) => {
+        input.value = smiles;
+        scheduleGenerate();
+      },
+    });
+    editor.set(input.value);
+  })
+  .catch((e) => {
+    editorBox.textContent = t("generate.editor.load_fail", {
+      msg: e instanceof Error ? e.message : String(e),
+    });
+  });

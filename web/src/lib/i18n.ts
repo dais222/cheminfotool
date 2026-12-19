@@ -11,7 +11,7 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "home.subtitle":
       "ブラウザだけで動くケモインフォマティクスの遊び場。計算はすべてこの端末の中で行われます。",
     "home.draw.desc":
-      "SMILES を入力すると、構造と物性値、Lipinski の 5 の法則をリアルタイムに表示します。",
+      "分子を描くか SMILES を入力すると、物性値と Lipinski の 5 の法則、QED をリアルタイムに表示します。",
     "home.generate.desc":
       "分子式を入力すると、その式にあてはまる構造（構造異性体）をすべて列挙します。",
     "home.compare.desc":
@@ -134,7 +134,7 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
 
     // 3d
     "viewer3d.subtitle":
-      "SMILES から 3D のコンフォーマー（立体配座）を生成して、ドラッグで回しながら見られます。",
+      "分子を描くか SMILES を入力すると、3D のコンフォーマー（立体配座）を生成して、ドラッグで回しながら見られます。",
     "viewer3d.style": "表示",
     "viewer3d.style.ballstick": "ボール＆スティック",
     "viewer3d.style.stick": "スティック",
@@ -150,12 +150,14 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
       "コンフォーマー {index} 個目（ねじれ角の組み合わせで {potential} 通りほど考えられます）。ドラッグで回転、スクロールで拡大縮小。",
     "viewer3d.no_more": "これ以上新しいコンフォーマーはありません（{index} 個生成しました）。",
     "viewer3d.example.cyclohexane": "シクロヘキサン",
-    "home.viewer3d.desc": "SMILES から 3D コンフォーマーを生成して、ぐりぐり回して見ます。",
-    "home.mass.desc": "分子式や SMILES から、質量・アダクトの m/z・同位体パターンを計算します。",
+    "viewer3d.editor_aria": "構造エディタ",
+    "mass.editor.summary": "分子を描いて入力する",
+    "home.viewer3d.desc": "分子を描くか SMILES を入力して、3D コンフォーマーをぐりぐり回して見ます。",
+    "home.mass.desc": "分子式・SMILES・描いた構造から、質量・アダクトの m/z・同位体パターンを計算します。",
 
     // mass
     "mass.subtitle":
-      "分子式または SMILES から、質量・アダクトの m/z・同位体パターン（質量スペクトルの見え方）を計算します。",
+      "分子式、SMILES、または描いた構造から、質量・アダクトの m/z・同位体パターン（質量スペクトルの見え方）を計算します。",
     "mass.input.label": "入力",
     "mass.mode.formula": "分子式",
     "mass.prompt": "分子式または SMILES を入力してください。",
@@ -220,7 +222,7 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "home.subtitle":
       "A cheminformatics playground that runs entirely in the browser. All computation happens on your own machine.",
     "home.draw.desc":
-      "Enter a SMILES string to see the structure, molecular properties and Lipinski's Rule of Five in real time.",
+      "Draw a molecule or enter a SMILES string to see its properties, Lipinski's Rule of Five and QED in real time.",
     "home.generate.desc":
       "Enter a molecular formula to enumerate all constitutional isomers that fit it.",
     "home.compare.desc":
@@ -342,7 +344,7 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
 
     // 3d
     "viewer3d.subtitle":
-      "Generate 3D conformers from a SMILES string and rotate them by dragging.",
+      "Draw a molecule or enter a SMILES string to generate 3D conformers, then rotate them by dragging.",
     "viewer3d.style": "Style",
     "viewer3d.style.ballstick": "Ball and stick",
     "viewer3d.style.stick": "Stick",
@@ -358,12 +360,14 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
       "Conformer {index} (about {potential} torsion combinations are possible). Drag to rotate, scroll to zoom.",
     "viewer3d.no_more": "No further new conformers ({index} generated).",
     "viewer3d.example.cyclohexane": "Cyclohexane",
-    "home.viewer3d.desc": "Generate 3D conformers from SMILES and spin them around.",
-    "home.mass.desc": "Compute mass, adduct m/z and isotope patterns from a formula or SMILES.",
+    "viewer3d.editor_aria": "Structure editor",
+    "mass.editor.summary": "Draw a molecule",
+    "home.viewer3d.desc": "Draw a molecule or enter SMILES, then spin its 3D conformers around.",
+    "home.mass.desc": "Compute mass, adduct m/z and isotope patterns from a formula, SMILES or drawn structure.",
 
     // mass
     "mass.subtitle":
-      "Compute mass, adduct m/z and the isotope pattern (how it looks in a mass spectrum) from a molecular formula or SMILES.",
+      "Compute mass, adduct m/z and the isotope pattern (how it looks in a mass spectrum) from a molecular formula, SMILES or a drawn structure.",
     "mass.input.label": "Input",
     "mass.mode.formula": "Formula",
     "mass.prompt": "Enter a molecular formula or SMILES.",

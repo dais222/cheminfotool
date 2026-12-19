@@ -8,7 +8,7 @@
   <body>
     <main>
       <h1>Mass</h1>
-      <p class="muted" data-i18n="mass.subtitle">分子式または SMILES から、質量・アダクトの m/z・同位体パターン（質量スペクトルの見え方）を計算します。</p>
+      <p class="muted" data-i18n="mass.subtitle">分子式、SMILES、または描いた構造から、質量・アダクトの m/z・同位体パターン（質量スペクトルの見え方）を計算します。</p>
       <section class="card">
         <label for="input" data-i18n="mass.input.label">入力</label>
         <select id="mode">
@@ -18,6 +18,10 @@
         <input id="input" type="text" spellcheck="false" autocomplete="off" />
         <div id="examples" class="examples"></div>
         <p id="status" class="muted" role="status"></p>
+        <details class="draw-formula" id="editor-details">
+          <summary data-i18n="mass.editor.summary">分子を描いて入力する</summary>
+          <div id="editor" class="editor-box" data-i18n-al="viewer3d.editor_aria" aria-label="構造エディタ"></div>
+        </details>
       </section>
       <div id="results" hidden>
         <div class="draw-layout" style="margin-top: 1rem">

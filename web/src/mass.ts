@@ -3,6 +3,7 @@ import { loadRDKit, parseMol, type RDKit } from "./lib/rdkit";
 import { molecularFormula } from "./lib/isomers";
 import { MF } from "mf-parser";
 import { IsotopicDistribution } from "isotopic-distribution";
+import { loadEditor, createEditor, type EditorHandle } from "./lib/editor";
 import { t, onLocaleChange } from "./lib/i18n";
 
 mountLayout();
@@ -36,6 +37,9 @@ const peaks = document.getElementById("peaks") as HTMLTableElement;
 const chart = document.getElementById("chart")!;
 const examplesDiv = document.getElementById("examples")!;
 
+const editorBox = document.getElementById("editor")!;
+const editorDetails = document.getElementById("editor-details") as HTMLDetailsElement;
+let editor: EditorHandle | null = null;
 let rdkit: RDKit | null = null;
 
 function buildExamples() {
@@ -47,6 +51,7 @@ function buildExamples() {
     b.addEventListener("click", () => {
       input.value = text;
       mode.value = m;
+      if (m === "smiles") editor?.set(text);
       update();
     });
     examplesDiv.append(b);
@@ -175,10 +180,37 @@ function update() {
   results.hidden = false;
 }
 
-mode.addEventListener("change", update);
+mode.addEventListener("change", () => {
+  if (mode.value === "smiles") editor?.set(input.value);
+  update();
+});
+
+// The editor is loaded the first time it is opened, to keep the first paint light.
+editorDetails.addEventListener("toggle", () => {
+  if (!editorDetails.open || editor) return;
+  loadEditor()
+    .then(() => {
+      editor = createEditor({
+        container: editorBox,
+        height: "300px",
+        onChange: (smiles) => {
+          mode.value = "smiles";
+          input.value = smiles;
+          update();
+        },
+      });
+      if (mode.value === "smiles") editor.set(input.value);
+    })
+    .catch((e) => {
+      editorBox.textContent = t("generate.editor.load_fail", {
+        msg: e instanceof Error ? e.message : String(e),
+      });
+    });
+});
 
 let timer: number | undefined;
 input.addEventListener("input", () => {
+  if (mode.value === "smiles") editor?.set(input.value);
   clearTimeout(timer);
   timer = window.setTimeout(update, 250);
 });
