@@ -12,6 +12,8 @@ export function mountLayout(): void {
       <a href="${base}draw/">Draw</a>
       <a href="${base}generate/">Generate</a>
       <a href="${base}compare/">Compare</a>
+      <a href="${base}convert/">Convert</a>
+      <a href="${base}descriptors/">Descriptors</a>
     </nav>
     <button class="lang-toggle" id="lang-toggle">${locale() === "ja" ? "EN" : "日本語"}</button>`;
   document.body.prepend(header);

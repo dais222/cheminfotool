@@ -12,6 +12,8 @@ A cheminformatics playground that runs entirely in the browser. There is no back
 - **Draw**: draw a molecule or enter a SMILES string to get LogP, molecular weight, Lipinski's rule of five and QED (drug-likeness), updated as you draw.
 - **Generate**: enter a molecular formula (or draw a molecule to derive one) and list every constitutional isomer that fits it.
 - **Compare**: draw two molecules and get their Tanimoto similarity across five fingerprints.
+- **Convert**: turn a SMILES string or MOL block into canonical SMILES, CXSMILES, InChI, InChIKey, molecular formula and MOL (V2000/V3000), with one-click copy.
+- **Descriptors**: paste many SMILES (one per line) and compute the full set of RDKit descriptors in bulk, then copy or download them as CSV.
 
 The interface is available in English and Japanese.
 

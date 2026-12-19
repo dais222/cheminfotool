@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convert · cheminfotool</title>
+  </head>
+  <body>
+    <main>
+      <h1>Convert</h1>
+      <p class="muted" data-i18n="convert.subtitle">SMILES または MOL ブロックを入力すると、canonical SMILES・InChI・InChIKey・MOL など別の形式に変換します。</p>
+      <section class="card">
+        <label for="input" data-i18n="convert.input.label">SMILES または MOL ブロック</label>
+        <textarea id="input" rows="5" spellcheck="false" autocomplete="off"></textarea>
+        <div id="examples" class="examples"></div>
+        <p id="status" class="muted" role="status"></p>
+      </section>
+      <section class="card" id="results" hidden>
+        <h2 data-i18n="convert.output.heading">出力</h2>
+        <div id="outputs"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/convert.ts"></script>
+  </body>
+</html>

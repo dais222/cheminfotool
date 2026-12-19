@@ -68,6 +68,8 @@ export default defineConfig({
         draw: resolve(root, "draw/index.html"),
         generate: resolve(root, "generate/index.html"),
         compare: resolve(root, "compare/index.html"),
+        convert: resolve(root, "convert/index.html"),
+        descriptors: resolve(root, "descriptors/index.html"),
         licenses: resolve(root, "licenses/index.html"),
       },
       plugins: [

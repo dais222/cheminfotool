@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Descriptors · cheminfotool</title>
+  </head>
+  <body>
+    <main>
+      <h1>Descriptors</h1>
+      <p class="muted" data-i18n="descriptors.subtitle">SMILES を 1 行に 1 つ入力すると（名前は空白のあとに書けます）、RDKit の分子記述子をまとめて計算し、CSV として取り出せます。</p>
+      <section class="card">
+        <label for="input" data-i18n="descriptors.input.label">SMILES（1 行に 1 分子）</label>
+        <textarea id="input" rows="6" spellcheck="false" autocomplete="off"></textarea>
+        <div id="examples" class="examples"></div>
+        <p id="status" class="muted" role="status"></p>
+      </section>
+      <section class="card" id="results" hidden>
+        <div class="examples">
+          <button id="copy-csv" type="button" data-i18n="descriptors.copy">CSV をコピー</button>
+          <button id="download-csv" type="button" data-i18n="descriptors.download">CSV をダウンロード</button>
+        </div>
+        <div class="table-scroll"><table class="props desc-table" id="table"></table></div>
+      </section>
+    </main>
+    <script type="module" src="/src/descriptors.ts"></script>
+  </body>
+</html>

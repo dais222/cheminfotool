@@ -98,6 +98,40 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "compare.example.2": "カフェイン / テオフィリン",
     "compare.example.3": "エタノール / オクタノール",
 
+    // convert
+    "convert.subtitle":
+      "SMILES または MOL ブロックを入力すると、canonical SMILES・InChI・InChIKey・MOL など別の形式に変換します。",
+    "convert.input.label": "SMILES または MOL ブロック",
+    "convert.output.heading": "出力",
+    "convert.prompt": "SMILES または MOL ブロックを入力してください。",
+    "convert.invalid": "入力を読み取れませんでした。",
+    "convert.copy": "コピー",
+    "convert.copied": "コピーしました",
+    "convert.copy_fail": "コピーできませんでした",
+    "convert.smiles": "Canonical SMILES",
+    "convert.cxsmiles": "CXSMILES",
+    "convert.inchi": "InChI",
+    "convert.inchikey": "InChIKey",
+    "convert.formula": "分子式",
+    "convert.exactmass": "精密質量",
+    "convert.molblock": "MOL（V2000）",
+    "convert.molblock3000": "MOL（V3000）",
+    "convert.example.alanine": "L-アラニン",
+    "home.convert.desc": "SMILES・InChI・InChIKey・MOL などの形式を相互に変換します。",
+    "home.descriptors.desc": "複数の分子の RDKit 記述子をまとめて計算し、CSV で取り出します。",
+
+    // descriptors
+    "descriptors.subtitle":
+      "SMILES を 1 行に 1 つ入力すると（名前は空白のあとに書けます）、RDKit の分子記述子をまとめて計算し、CSV として取り出せます。",
+    "descriptors.input.label": "SMILES（1 行に 1 分子）",
+    "descriptors.prompt": "SMILES を入力してください。",
+    "descriptors.count": "{ok} 件を計算しました（読み取れなかった行: {ng}）。",
+    "descriptors.truncated": "先頭の {max} 件だけを処理しました。",
+    "descriptors.copy": "CSV をコピー",
+    "descriptors.download": "CSV をダウンロード",
+    "descriptors.example.drugs": "医薬品 4 種",
+    "descriptors.example.alcohols": "アルコール",
+
     // properties
     "prop.mw": "分子量",
     "prop.logp": "cLogP（Crippen）",
@@ -232,6 +266,40 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "compare.example.1": "Benzene / Pyridine",
     "compare.example.2": "Caffeine / Theophylline",
     "compare.example.3": "Ethanol / Octanol",
+
+    // convert
+    "convert.subtitle":
+      "Enter a SMILES string or MOL block to convert it to canonical SMILES, InChI, InChIKey, MOL and more.",
+    "convert.input.label": "SMILES or MOL block",
+    "convert.output.heading": "Output",
+    "convert.prompt": "Enter a SMILES string or MOL block.",
+    "convert.invalid": "Could not parse the input.",
+    "convert.copy": "Copy",
+    "convert.copied": "Copied",
+    "convert.copy_fail": "Copy failed",
+    "convert.smiles": "Canonical SMILES",
+    "convert.cxsmiles": "CXSMILES",
+    "convert.inchi": "InChI",
+    "convert.inchikey": "InChIKey",
+    "convert.formula": "Molecular formula",
+    "convert.exactmass": "Exact mass",
+    "convert.molblock": "MOL (V2000)",
+    "convert.molblock3000": "MOL (V3000)",
+    "convert.example.alanine": "L-Alanine",
+    "home.convert.desc": "Convert between SMILES, InChI, InChIKey, MOL and other formats.",
+    "home.descriptors.desc": "Compute RDKit descriptors for many molecules at once and export them as CSV.",
+
+    // descriptors
+    "descriptors.subtitle":
+      "Enter one SMILES per line (an optional name can follow after a space) to compute RDKit molecular descriptors in bulk and export them as CSV.",
+    "descriptors.input.label": "SMILES (one molecule per line)",
+    "descriptors.prompt": "Enter one or more SMILES strings.",
+    "descriptors.count": "Computed {ok} molecule(s) (unreadable lines: {ng}).",
+    "descriptors.truncated": "Only the first {max} lines were processed.",
+    "descriptors.copy": "Copy CSV",
+    "descriptors.download": "Download CSV",
+    "descriptors.example.drugs": "Four drugs",
+    "descriptors.example.alcohols": "Alcohols",
 
     // properties
     "prop.mw": "Mol. weight",
