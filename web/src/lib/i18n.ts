@@ -148,6 +148,8 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "viewer3d.fail": "3D 構造を生成できませんでした。",
     "viewer3d.info":
       "コンフォーマー {index} 個目（ねじれ角の組み合わせで {potential} 通りほど考えられます）。ドラッグで回転、スクロールで拡大縮小。",
+    "viewer3d.energy": "MMFF94s で構造最適化済み。エネルギー {after} kcal/mol（最適化前 {before}）。",
+    "viewer3d.no_ff": "この分子は MMFF94s に対応していないため、構造最適化はしていません。",
     "viewer3d.no_more": "これ以上新しいコンフォーマーはありません（{index} 個生成しました）。",
     "viewer3d.example.cyclohexane": "シクロヘキサン",
     "viewer3d.editor_aria": "構造エディタ",
@@ -358,6 +360,8 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     "viewer3d.fail": "Could not generate a 3D structure.",
     "viewer3d.info":
       "Conformer {index} (about {potential} torsion combinations are possible). Drag to rotate, scroll to zoom.",
+    "viewer3d.energy": "Optimized with MMFF94s. Energy {after} kcal/mol (before optimization: {before}).",
+    "viewer3d.no_ff": "This molecule is not supported by MMFF94s, so it was not optimized.",
     "viewer3d.no_more": "No further new conformers ({index} generated).",
     "viewer3d.example.cyclohexane": "Cyclohexane",
     "viewer3d.editor_aria": "Structure editor",

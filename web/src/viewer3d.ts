@@ -41,6 +41,8 @@ let molfile = "";
 let index = 0;
 let potential = 0;
 let exhausted = false;
+/** MMFF94s energies in kcal/mol; null when the force field cannot handle the molecule */
+let energy: { before: number; after: number } | null = null;
 
 function buildExamples() {
   examplesDiv.replaceChildren();
@@ -88,7 +90,7 @@ function showConformer(mf: string) {
   applyStyle();
   viewer.zoomTo();
   viewer.render();
-  info.textContent = t("viewer3d.info", { index, potential });
+  info.textContent = infoText();
 }
 
 function loadModules(): Promise<[OCL, ThreeDmol]> {
@@ -146,6 +148,26 @@ async function generate() {
   status.textContent = "";
 }
 
+/** Relax the conformer with MMFF94s in place. Returns null if the force field does not support it. */
+function optimize(conf: InstanceType<OCL["Molecule"]>): { before: number; after: number } | null {
+  if (!ocl) return null;
+  try {
+    const ff = new ocl.ForceFieldMMFF94(conf, ocl.ForceFieldMMFF94.MMFF94S);
+    const before = ff.getTotalEnergy();
+    if (ff.minimise() !== 0) return null;
+    return { before, after: ff.getTotalEnergy() };
+  } catch {
+    return null; // e.g. atom types MMFF94 does not know (metals)
+  }
+}
+
+function infoText(): string {
+  const base = t("viewer3d.info", { index, potential });
+  return energy
+    ? `${base} ${t("viewer3d.energy", { after: energy.after.toFixed(2), before: energy.before.toFixed(2) })}`
+    : `${base} ${t("viewer3d.no_ff")}`;
+}
+
 /** Generate the next conformer and show it. Returns false when none is left. */
 function next(): boolean {
   if (!generator) return false;
@@ -156,6 +178,7 @@ function next(): boolean {
     return false;
   }
   index += 1;
+  energy = optimize(conf);
   molfile = conf.toMolfile();
   nextBtn.disabled = false;
   showConformer(molfile);
@@ -188,7 +211,7 @@ input.addEventListener("input", () => {
 });
 onLocaleChange(() => {
   buildExamples();
-  if (!viewerCard.hidden && viewer) info.textContent = t("viewer3d.info", { index, potential });
+  if (!viewerCard.hidden && viewer) info.textContent = infoText();
 });
 
 buildExamples();
