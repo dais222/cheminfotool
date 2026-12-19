@@ -85,14 +85,5 @@ When a package listed under `checked` in `components.json` changes version, `npm
 - **Names and trademarks**: do not use other products' logos. Factual statements such as "built with RDKit" are fine.
 - **Disclaimer**: predicted and computed properties are estimates and must not be used for medical or safety decisions. State this in the README and in the app.
 
-## Pre-release checklist
-
-- [ ] `npm run build` succeeds and `THIRD_PARTY_LICENSES.txt` is produced
-- [ ] The CI license check passes
-- [ ] If a dependency under `checked` in `components.json` was updated, its contents were re-reviewed (including numeric arrays restored to bytes)
-- [ ] `data/raw/` is not committed (check `git status`)
-- [ ] All added data is listed in DATA_LICENSES.md
-- [ ] The README carries the disclaimer and data attribution
-
 > This file summarizes policy and review steps; it is not legal advice.
 > For commercial use or unclear cases, consult the original license texts.
